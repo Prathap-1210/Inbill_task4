@@ -1,0 +1,3 @@
+<?php
+// Forgot Password Backend
+?>

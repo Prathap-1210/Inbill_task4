@@ -1,0 +1,379 @@
+@import url("variables.css");
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* ==========================================================
+   InBill - Global Styles
+   Version : 1.0
+========================================================== */
+
+
+/* ===========================
+   CSS Reset
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+/* ===========================
+   HTML & BODY
+=========================== */
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:var(--font-family);
+
+    background:var(--body-bg);
+
+    color:var(--text-primary);
+
+    font-size:var(--font-md);
+
+    overflow-x:hidden;
+
+}
+
+
+/* ===========================
+   Images
+=========================== */
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+
+/* ===========================
+   Links
+=========================== */
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+
+/* ===========================
+   Lists
+=========================== */
+
+ul{
+
+    list-style:none;
+
+}
+
+
+/* ===========================
+   Buttons
+=========================== */
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+    font-family:inherit;
+
+}
+
+
+/* ===========================
+   Input Fields
+=========================== */
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    border:1px solid var(--border-color);
+
+    outline:none;
+
+    padding:12px 15px;
+
+    border-radius:var(--radius-medium);
+
+    background:var(--input-bg);
+
+    font-size:var(--font-sm);
+
+    transition:var(--transition-fast);
+
+}
+
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    border-color:var(--primary-color);
+
+}
+
+
+/* ===========================
+   Headings
+=========================== */
+
+h1{
+
+    font-size:var(--font-xxl);
+
+}
+
+h2{
+
+    font-size:var(--font-xl);
+
+}
+
+h3{
+
+    font-size:var(--font-lg);
+
+}
+
+h4{
+
+    font-size:var(--font-md);
+
+}
+
+
+/* ===========================
+   Paragraph
+=========================== */
+
+p{
+
+    color:var(--text-secondary);
+
+    line-height:1.6;
+
+}
+
+
+/* ===========================
+   Cards
+=========================== */
+
+.ib-card{
+
+    background:var(--card-bg);
+
+    border-radius:var(--radius-large);
+
+    box-shadow:var(--shadow-light);
+
+}
+
+
+/* ===========================
+   Buttons
+=========================== */
+
+.ib-btn{
+
+    background:var(--primary-color);
+
+    color:var(--text-white);
+
+    padding:12px 25px;
+
+    border-radius:var(--radius-medium);
+
+    transition:var(--transition-fast);
+
+}
+
+.ib-btn:hover{
+
+    background:var(--primary-hover);
+
+}
+
+
+/* ===========================
+   Container
+=========================== */
+
+.ib-container{
+
+    width:95%;
+
+    max-width:1400px;
+
+    margin:auto;
+
+}
+
+
+/* ===========================
+   Flex Utilities
+=========================== */
+
+.ib-flex{
+
+    display:flex;
+
+}
+
+.ib-between{
+
+    justify-content:space-between;
+
+}
+
+.ib-center{
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+/* ===========================
+   Grid
+=========================== */
+
+.ib-grid{
+
+    display:grid;
+
+}
+
+
+/* ===========================
+   Text Utilities
+=========================== */
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.text-right{
+
+    text-align:right;
+
+}
+
+
+/* ===========================
+   Margin Utilities
+=========================== */
+
+.mt-1{
+
+    margin-top:10px;
+
+}
+
+.mt-2{
+
+    margin-top:20px;
+
+}
+
+.mt-3{
+
+    margin-top:30px;
+
+}
+
+.mb-1{
+
+    margin-bottom:10px;
+
+}
+
+.mb-2{
+
+    margin-bottom:20px;
+
+}
+
+.mb-3{
+
+    margin-bottom:30px;
+
+}
+
+
+/* ===========================
+   Padding Utilities
+=========================== */
+
+.p-1{
+
+    padding:10px;
+
+}
+
+.p-2{
+
+    padding:20px;
+
+}
+
+.p-3{
+
+    padding:30px;
+
+}
+
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f1f1f1;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#b8c1cc;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#8e9aa7;
+
+}

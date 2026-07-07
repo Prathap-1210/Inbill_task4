@@ -1,0 +1,373 @@
+/* ==========================================================
+   InBill - Global Animations
+   Version : 1.0
+========================================================== */
+
+
+/* ===================================
+   Fade In
+=================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+/* ===================================
+   Slide Up
+=================================== */
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ===================================
+   Slide Down
+=================================== */
+
+@keyframes slideDown{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ===================================
+   Slide Left
+=================================== */
+
+@keyframes slideLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+/* ===================================
+   Slide Right
+=================================== */
+
+@keyframes slideRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+/* ===================================
+   Scale In
+=================================== */
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* ===================================
+   Floating
+=================================== */
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ===================================
+   Rotation
+=================================== */
+
+@keyframes rotate{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+/* ===================================
+   Pulse
+=================================== */
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* ===================================
+   Animation Classes
+=================================== */
+
+.fade-in{
+
+    animation:fadeIn .8s ease;
+
+}
+
+.slide-up{
+
+    animation:slideUp .8s ease;
+
+}
+
+.slide-down{
+
+    animation:slideDown .8s ease;
+
+}
+
+.slide-left{
+
+    animation:slideLeft .8s ease;
+
+}
+
+.slide-right{
+
+    animation:slideRight .8s ease;
+
+}
+
+.scale-in{
+
+    animation:scaleIn .6s ease;
+
+}
+
+.floating{
+
+    animation:floating 3s ease-in-out infinite;
+
+}
+
+.rotate{
+
+    animation:rotate 2s linear infinite;
+
+}
+
+.pulse{
+
+    animation:pulse 2s infinite;
+
+}
+
+
+/* ===================================
+   Hover Effects
+=================================== */
+
+.hover-lift{
+
+    transition:var(--transition-normal);
+
+}
+
+.hover-lift:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow-medium);
+
+}
+
+
+.hover-scale{
+
+    transition:var(--transition-normal);
+
+}
+
+.hover-scale:hover{
+
+    transform:scale(1.03);
+
+}
+
+
+/* ===================================
+   Loading Spinner
+=================================== */
+
+.ib-spinner{
+
+    width:40px;
+
+    height:40px;
+
+    border:4px solid #e5e7eb;
+
+    border-top:4px solid var(--primary-color);
+
+    border-radius:50%;
+
+    animation:rotate 1s linear infinite;
+
+}
+
+
+/* ===================================
+   Skeleton Loading
+=================================== */
+
+.ib-skeleton{
+
+    background:linear-gradient(
+        90deg,
+        #eeeeee 25%,
+        #f8f8f8 50%,
+        #eeeeee 75%
+    );
+
+    background-size:200% 100%;
+
+    animation:skeletonLoading 1.5s infinite;
+
+}
+
+@keyframes skeletonLoading{
+
+    from{
+
+        background-position:200% 0;
+
+    }
+
+    to{
+
+        background-position:-200% 0;
+
+    }
+
+}

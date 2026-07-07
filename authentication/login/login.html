@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InBill | Login</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="login.css">
+
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="ib-login-container">
+
+    <!-- Left Side -->
+
+    <div class="ib-login-left">
+
+        <img
+            src="../../assets/images/login-banner.png"
+            class="ib-login-banner"
+            alt="Login Banner">
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="ib-login-right slide-left">
+
+        <div class="ib-login-wrapper">
+
+            <form
+                id="loginForm"
+                class="ib-login-form"
+                action="../../backend/auth/login.php"
+                method="POST"
+                autocomplete="off">
+
+                <!-- Logo -->
+
+                <img
+                    src="../../assets/logo/logo.png"
+                    alt="InBill Logo"
+                    class="ib-login-brand">
+
+                <!-- Heading -->
+
+                <h2>Welcome Back</h2>
+
+                <p>Sign in to continue</p>
+
+                <!-- Username -->
+
+                <div class="ib-input-group">
+
+                    <label for="username">
+
+                        Username
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="ib-input-group">
+
+                    <label for="password">
+
+                        Password
+
+                    </label>
+
+                    <div class="ib-password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required>
+
+                        <span
+                            class="material-icons"
+                            id="togglePassword">
+
+                            visibility
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Remember Me -->
+
+                <div class="ib-login-options">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            name="remember">
+
+                        Remember Me
+
+                    </label>
+
+                    <a href="../forgot_password/forgot_password.html">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+
+                <button
+                    type="submit"
+                    class="ib-login-btn">
+
+                    Login
+
+                </button>
+
+                <!-- Login Message -->
+
+                <p id="message"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Login Script -->
+<script src="login.js"></script>
+
+</body>
+
+</html>

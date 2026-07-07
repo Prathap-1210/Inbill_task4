@@ -1,0 +1,1712 @@
+/* ==========================================================
+   InBill Dashboard
+   Part 1 - Layout & Sidebar
+   Version : 2.0
+==========================================================*/
+
+/* ==========================================================
+   RESET
+==========================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:var(--font-family);
+
+    background:#F5F8FC;
+
+    color:#0F172A;
+
+    overflow:hidden;
+
+}
+
+
+/* ==========================================================
+   DASHBOARD LAYOUT
+==========================================================*/
+
+.ib-dashboard{
+
+    display:flex;
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+/* ==========================================================
+   SIDEBAR
+==========================================================*/
+
+.ib-sidebar{
+
+    width:270px;
+
+    min-width:270px;
+
+    height:100vh;
+
+    background:#0F172A;
+
+    display:flex;
+
+    flex-direction:column;
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    z-index:1000;
+
+    box-shadow:
+        8px 0 30px rgba(15,23,42,.18);
+
+}
+
+
+/* ==========================================================
+   SIDEBAR HEADER
+==========================================================*/
+
+.ib-sidebar-header{
+
+    padding:18px 20px 16px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+
+}
+
+.ib-sidebar-logo{
+
+    width:165px;
+
+    display:block;
+
+}
+
+
+/* ==========================================================
+   SIDEBAR SCROLL
+==========================================================*/
+
+.ib-sidebar-scroll{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    padding:18px 16px;
+
+}
+
+
+/* ==========================================================
+   SIDEBAR MENU
+==========================================================*/
+
+.ib-sidebar-menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.ib-sidebar-menu a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    text-decoration:none;
+
+    color:#CBD5E1;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    padding:15px 18px;
+
+    border-radius:16px;
+
+    transition:.28s ease;
+
+}
+
+.ib-sidebar-menu a .material-icons{
+
+    font-size:23px;
+
+    flex-shrink:0;
+
+}
+
+.ib-sidebar-menu a:hover{
+
+    background:rgba(255,255,255,.06);
+
+    color:#ffffff;
+
+    transform:translateX(4px);
+
+}
+
+
+/* ==========================================================
+   ACTIVE MENU
+==========================================================*/
+
+.ib-sidebar-menu a.active{
+
+    background:#2563EB;
+
+    color:#ffffff;
+
+    box-shadow:
+        0 10px 22px rgba(37,99,235,.40);
+
+    position:relative;
+
+}
+
+.ib-sidebar-menu a.active::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-16px;
+
+    top:12px;
+
+    width:5px;
+
+    height:36px;
+
+    border-radius:8px;
+
+    background:#ffffff;
+
+}
+
+
+/* ==========================================================
+   USER CARD
+==========================================================*/
+
+.ib-sidebar-user{
+
+    margin:16px;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.06);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-shrink:0;
+
+}
+
+.ib-sidebar-user img{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:2px solid rgba(255,255,255,.15);
+
+}
+
+.ib-user-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.ib-user-info h4{
+
+    color:#ffffff;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    margin-bottom:2px;
+
+}
+
+.ib-user-info p{
+
+    color:#94A3B8;
+
+    font-size:13px;
+
+    margin-bottom:8px;
+
+}
+
+
+/* ==========================================================
+   ONLINE STATUS
+==========================================================*/
+
+.ib-online-status{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+    color:#86EFAC;
+
+    font-weight:500;
+
+}
+
+.ib-status-dot{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:#22C55E;
+
+    box-shadow:
+        0 0 10px rgba(34,197,94,.8);
+
+}
+
+
+/* ==========================================================
+   SIDEBAR SCROLLBAR
+==========================================================*/
+
+.ib-sidebar-scroll::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.ib-sidebar-scroll::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.ib-sidebar-scroll::-webkit-scrollbar-thumb{
+
+    background:rgba(255,255,255,.18);
+
+    border-radius:20px;
+
+}
+
+.ib-sidebar-scroll::-webkit-scrollbar-thumb:hover{
+
+    background:rgba(255,255,255,.35);
+
+}
+
+
+/* ==========================================================
+   MAIN CONTENT
+==========================================================*/
+
+.ib-main{
+
+    flex:1;
+
+    margin-left:270px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#F5F8FC;
+
+}
+
+/* ==========================================================
+   PART 2 - TOPBAR, CONTENT & STATISTICS
+==========================================================*/
+
+/* ==========================================================
+   TOP BAR
+==========================================================*/
+
+.ib-topbar{
+
+    height:78px;
+
+    background:#FFFFFF;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 35px;
+
+    border-bottom:1px solid #E8EEF7;
+
+    box-shadow:0 4px 20px rgba(15,23,42,.05);
+
+    flex-shrink:0;
+
+}
+
+.ib-topbar h1{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#0F172A;
+
+}
+
+.ib-top-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.ib-top-actions .material-icons{
+
+    width:44px;
+
+    height:44px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    font-size:24px;
+
+    color:#64748B;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+
+}
+
+.ib-top-actions .material-icons:hover{
+
+    background:#EFF6FF;
+
+    color:#2563EB;
+
+}
+
+
+/* ==========================================================
+   DASHBOARD CONTENT
+==========================================================*/
+
+.ib-dashboard-content{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    padding:30px;
+
+}
+
+.ib-dashboard-content::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+.ib-dashboard-content::-webkit-scrollbar-track{
+
+    background:#EDF2F7;
+
+}
+
+.ib-dashboard-content::-webkit-scrollbar-thumb{
+
+    background:#2563EB;
+
+    border-radius:30px;
+
+}
+
+
+/* ==========================================================
+   STATISTICS GRID
+==========================================================*/
+
+.ib-stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:24px;
+
+    margin-bottom:30px;
+
+}
+
+
+/* ==========================================================
+   STATISTICS CARD
+==========================================================*/
+
+.ib-stat-card{
+
+    background:#FFFFFF;
+
+    border-radius:22px;
+
+    padding:24px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    border:1px solid #E8EEF7;
+
+    box-shadow:0 12px 30px rgba(15,23,42,.05);
+
+    transition:.30s ease;
+
+}
+
+.ib-stat-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 18px 40px rgba(37,99,235,.12);
+
+}
+
+
+/* ==========================================================
+   CARD ICON
+==========================================================*/
+
+.ib-stat-card .material-icons{
+
+    width:68px;
+
+    height:68px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#FFFFFF;
+
+    font-size:34px;
+
+    background:linear-gradient(135deg,#2563EB,#3B82F6);
+
+    flex-shrink:0;
+
+}
+
+
+/* Different Colors */
+
+.ib-stat-card:nth-child(2) .material-icons{
+
+    background:linear-gradient(135deg,#10B981,#34D399);
+
+}
+
+.ib-stat-card:nth-child(3) .material-icons{
+
+    background:linear-gradient(135deg,#F97316,#FB923C);
+
+}
+
+.ib-stat-card:nth-child(4) .material-icons{
+
+    background:linear-gradient(135deg,#8B5CF6,#A855F7);
+
+}
+
+
+/* ==========================================================
+   CARD TEXT
+==========================================================*/
+
+
+.ib-stat-card h3{
+
+    color:#111827;
+
+}
+
+.ib-stat-card p{
+
+    color:#6b7280;
+
+}
+
+
+/* ==========================================================
+   TWO COLUMN GRID
+==========================================================*/
+
+.ib-grid-two{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:24px;
+
+    margin-bottom:30px;
+
+}
+
+
+/* ==========================================================
+   COMMON CARD
+==========================================================*/
+
+.ib-card{
+
+    background:#FFFFFF;
+
+    border-radius:22px;
+
+    border:1px solid #E8EEF7;
+
+    box-shadow:0 12px 30px rgba(15,23,42,.05);
+
+    padding:24px;
+
+    transition:.30s ease;
+
+}
+
+.ib-card:hover{
+
+    box-shadow:0 18px 40px rgba(15,23,42,.08);
+
+}
+
+
+/* ==========================================================
+   CARD HEADER
+==========================================================*/
+
+.ib-card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+}
+
+.ib-card-header h2{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#0F172A;
+
+}
+
+
+/* ==========================================================
+   PRIMARY BUTTON
+==========================================================*/
+
+.ib-primary-btn,
+
+.ib-card-header button{
+
+    border:none;
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+
+}
+
+.ib-primary-btn:hover,
+
+.ib-card-header button:hover{
+
+    background:#1D4ED8;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 12px 25px rgba(37,99,235,.30);
+
+}
+
+/* ==========================================================
+   PART 3 - CHARTS, ACTIONS & TABLES
+==========================================================*/
+
+
+/* ==========================================================
+   SALES CHART
+==========================================================*/
+
+.ib-chart-card{
+
+    min-height:460px;
+
+}
+
+.ib-chart-container{
+
+    position:relative;
+
+    width:100%;
+
+    height:360px;
+
+    margin-top:10px;
+
+}
+
+#salesChart{
+
+    width:100% !important;
+
+    height:100% !important;
+
+}
+
+
+/* ==========================================================
+   QUICK ACTIONS
+==========================================================*/
+
+.ib-actions{
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:16px;
+
+    margin-top:8px;
+
+}
+
+.ib-actions button{
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#F8FAFC;
+
+    border:1px solid #E2E8F0;
+
+    color:#334155;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+
+}
+
+.ib-actions button:hover{
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+    border-color:#2563EB;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 14px 28px rgba(37,99,235,.25);
+
+}
+
+
+/* ==========================================================
+   SALES TABLE
+==========================================================*/
+
+.ib-sales-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:10px;
+
+}
+
+.ib-sales-table thead{
+
+    background:#F8FAFC;
+
+}
+
+.ib-sales-table th{
+
+    text-align:left;
+
+    padding:18px 20px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:#64748B;
+
+    border-bottom:1px solid #E5E7EB;
+
+}
+
+.ib-sales-table td{
+
+    padding:18px 20px;
+
+    font-size:15px;
+
+    color:#334155;
+
+    border-bottom:1px solid #F1F5F9;
+
+    vertical-align:middle;
+
+}
+
+.ib-sales-table tbody tr{
+
+    transition:.25s ease;
+
+}
+
+.ib-sales-table tbody tr:hover{
+
+    background:#F8FBFF;
+
+}
+
+
+/* ==========================================================
+   STATUS BADGES
+==========================================================*/
+
+.ib-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:88px;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+.ib-status.paid{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+}
+
+.ib-status.pending{
+
+    background:#FEF3C7;
+
+    color:#B45309;
+
+}
+
+.ib-status.danger{
+
+    background:#FEE2E2;
+
+    color:#DC2626;
+
+}
+
+
+/* ==========================================================
+   TABLE BUTTON
+==========================================================*/
+
+.ib-table-btn{
+
+    border:none;
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+    padding:9px 18px;
+
+    border-radius:10px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+
+}
+
+.ib-table-btn:hover{
+
+    background:#1D4ED8;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 22px rgba(37,99,235,.25);
+
+}
+
+
+/* ==========================================================
+   TABLE SCROLL
+==========================================================*/
+
+.ib-card{
+
+    overflow:hidden;
+
+}
+
+.ib-sales-table{
+
+    min-width:700px;
+
+}
+
+.ib-card:has(.ib-sales-table){
+
+    overflow-x:auto;
+
+}
+
+
+/* ==========================================================
+   TABLE SCROLLBAR
+==========================================================*/
+
+.ib-card::-webkit-scrollbar{
+
+    height:8px;
+
+}
+
+.ib-card::-webkit-scrollbar-track{
+
+    background:#EEF2F7;
+
+}
+
+.ib-card::-webkit-scrollbar-thumb{
+
+    background:#CBD5E1;
+
+    border-radius:20px;
+
+}
+
+.ib-card::-webkit-scrollbar-thumb:hover{
+
+    background:#94A3B8;
+
+}
+
+
+/* ==========================================================
+   TABLE ROW ANIMATION
+==========================================================*/
+
+.ib-sales-table tbody tr{
+
+    animation:fadeTable .4s ease;
+
+}
+
+@keyframes fadeTable{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+
+/* ==========================================================
+   QUICK ACTION ICON READY
+==========================================================*/
+
+.ib-actions button .material-icons{
+
+    margin-right:10px;
+
+    vertical-align:middle;
+
+}
+
+/* ==========================================================
+   PART 4 - ACTIVITY, ANIMATIONS & RESPONSIVE
+   Version : 2.0
+==========================================================*/
+
+
+/* ==========================================================
+   RECENT ACTIVITY
+==========================================================*/
+
+.ib-activity-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.ib-activity-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:18px;
+
+    border:1px solid #E8EEF7;
+
+    border-radius:18px;
+
+    background:#FFFFFF;
+
+    transition:.25s ease;
+
+}
+
+.ib-activity-item:hover{
+
+    background:#F8FBFF;
+
+    transform:translateX(4px);
+
+    box-shadow:0 12px 25px rgba(15,23,42,.06);
+
+}
+
+.ib-activity-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#FFFFFF;
+
+    flex-shrink:0;
+
+}
+
+.ib-activity-icon .material-icons{
+
+    font-size:28px;
+
+}
+
+.ib-activity-content{
+
+    flex:1;
+
+}
+
+.ib-activity-content h4{
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:#0F172A;
+
+    margin-bottom:4px;
+
+}
+
+.ib-activity-content p{
+
+    font-size:14px;
+
+    color:#64748B;
+
+}
+
+
+/* ==========================================================
+   ICON COLORS
+==========================================================*/
+
+.success{
+
+    background:#16A34A;
+
+}
+
+.primary{
+
+    background:#2563EB;
+
+}
+
+.warning{
+
+    background:#F59E0B;
+
+}
+
+.danger{
+
+    background:#EF4444;
+
+}
+
+.secondary{
+
+    background:#8B5CF6;
+
+}
+
+
+/* ==========================================================
+   PAGE ANIMATION
+==========================================================*/
+
+.ib-dashboard-content{
+
+    animation:fadeIn .45s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+
+/* ==========================================================
+   CARD HOVER
+==========================================================*/
+
+.ib-card{
+
+    transition:.30s ease;
+
+}
+
+.ib-card:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+/* ==========================================================
+   GLOBAL SCROLLBAR
+==========================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#EEF2F7;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#CBD5E1;
+
+    border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#94A3B8;
+
+}
+
+
+/* ==========================================================
+   TABLET
+==========================================================*/
+
+@media (max-width:1200px){
+
+    .ib-stats-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .ib-grid-two{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+/* ==========================================================
+   MOBILE SIDEBAR
+==========================================================*/
+
+@media (max-width:992px){
+
+    .ib-sidebar{
+
+        width:90px;
+
+        min-width:90px;
+
+    }
+
+    .ib-main{
+
+        margin-left:90px;
+
+    }
+
+    .ib-sidebar-logo{
+
+        width:52px;
+
+    }
+
+    .ib-sidebar-menu a{
+
+        justify-content:center;
+
+        padding:16px;
+
+    }
+
+    .ib-sidebar-menu a span:last-child{
+
+        display:none;
+
+    }
+
+    .ib-sidebar-user{
+
+        justify-content:center;
+
+        padding:14px;
+
+    }
+
+    .ib-user-info{
+
+        display:none;
+
+    }
+
+    .ib-sidebar-menu a.active::before{
+
+        display:none;
+
+    }
+
+}
+
+
+/* ==========================================================
+   MOBILE
+==========================================================*/
+
+@media (max-width:768px){
+
+    .ib-topbar{
+
+        padding:0 20px;
+
+    }
+
+    .ib-topbar h1{
+
+        font-size:24px;
+
+    }
+
+    .ib-dashboard-content{
+
+        padding:20px;
+
+    }
+
+    .ib-stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+==========================================================*/
+
+@media (max-width:480px){
+
+    .ib-sidebar{
+
+        display:none;
+
+    }
+
+    .ib-main{
+
+        margin-left:0;
+
+    }
+
+    .ib-topbar{
+
+        height:70px;
+
+    }
+
+    .ib-dashboard-content{
+
+        padding:15px;
+
+    }
+
+}
+
+/* ==========================================
+   Dark Mode
+========================================== */
+
+body.dark-mode{
+    background:#0f172a;
+    color:#f8fafc;
+}
+
+body.dark-mode .ib-main,
+body.dark-mode .ib-card,
+body.dark-mode .ib-topbar,
+body.dark-mode .ib-stat-card{
+    background:#1e293b;
+    color:#f8fafc;
+}
+
+body.dark-mode table{
+    color:#f8fafc;
+}
+
+body.dark-mode th{
+    background:#334155;
+}
+
+body.dark-mode td{
+    border-color:#334155;
+}
+
+body.dark-mode .ib-sidebar{
+    background:#020617;
+}
+
+body.dark-mode button{
+    color:white;
+}
+
+body.dark-mode .ib-primary-btn{
+    background:#2563eb;
+}
+
+.ib-notification-panel{
+
+display:none;
+
+position:absolute;
+
+top:70px;
+
+right:25px;
+
+width:340px;
+
+background:white;
+
+border-radius:15px;
+
+padding:20px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+z-index:999;
+
+}
+
+.ib-notification-panel.show{
+
+display:block;
+
+}
+
+.ib-note{
+
+padding:12px 0;
+
+border-bottom:1px solid #eee;
+
+}
+
+.ib-note:last-child{
+
+border-bottom:none;
+
+}
+
+/* ==========================================================
+   Dark Mode
+==========================================================*/
+
+body.dark-mode{
+
+    background:#1e293b;
+    color:#f8fafc;
+
+}
+
+body.dark-mode .ib-main{
+
+    background:#1e293b;
+
+}
+
+body.dark-mode .ib-topbar{
+
+    background:#273449;
+    color:#ffffff;
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+body.dark-mode .ib-topbar h1{
+
+    color:#ffffff;
+
+}
+
+body.dark-mode .ib-stat-card,
+body.dark-mode .ib-chart-card,
+body.dark-mode .ib-table-card,
+body.dark-mode .ib-action-card{
+
+    background:#273449;
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+/* ==========================================================
+   Dashboard Text
+==========================================================*/
+
+body.dark-mode .ib-stat-card h3,
+body.dark-mode .ib-stat-card p,
+body.dark-mode .ib-chart-card h2,
+body.dark-mode .ib-table-card h2,
+body.dark-mode .ib-action-card h2,
+body.dark-mode .ib-main h2,
+body.dark-mode .ib-main h3{
+
+    color:#FFFFFF !important;
+
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label{
+
+    color:#f8fafc;
+
+}
+
+/* ==========================================================
+   Tables
+==========================================================*/
+
+body.dark-mode table{
+
+    color:#ffffff;
+
+}
+
+body.dark-mode th{
+
+    background:#334155;
+    color:#ffffff;
+
+}
+
+body.dark-mode td{
+
+    color:#f8fafc;
+    border-color:rgba(255,255,255,.08);
+
+}
+
+body.dark-mode .ib-low-stock-table td,
+body.dark-mode .ib-recent-sales-table td{
+
+    color:#f8fafc;
+
+}
+
+/* ==========================================================
+   Quick Action Buttons
+==========================================================*/
+
+body.dark-mode .ib-actions button,
+body.dark-mode .ib-action-card button{
+
+    background:#334155 !important;
+
+    color:#ffffff !important;
+
+    border:1px solid #475569 !important;
+
+}
+
+body.dark-mode .ib-actions button:hover,
+body.dark-mode .ib-action-card button:hover{
+
+    background:#2563eb !important;
+
+    color:#ffffff !important;
+
+}
+
+body.dark-mode .ib-actions button:active,
+body.dark-mode .ib-action-card button:active{
+
+    background:#1d4ed8 !important;
+
+}
+
+/* ==========================================================
+   Icons
+==========================================================*/
+
+body.dark-mode .material-icons{
+
+    color:#ffffff;
+
+}
+
+/* ==========================================================
+   Sidebar User
+==========================================================*/
+
+body.dark-mode .ib-sidebar-user h3,
+body.dark-mode .ib-sidebar-user p,
+body.dark-mode .ib-online{
+
+    color:#ffffff;
+
+}
+
+/* ==========================================================
+   Charts
+==========================================================*/
+
+body.dark-mode canvas{
+
+    background:transparent;
+
+}
+
+/* ==========================================================
+   Section Headings
+==========================================================*/
+
+body.dark-mode .ib-chart-card h2,
+body.dark-mode .ib-table-card h2,
+body.dark-mode .ib-action-card h2,
+body.dark-mode .ib-low-stock-card h2,
+body.dark-mode .ib-recent-sales-card h2,
+body.dark-mode .ib-top-selling-card h2,
+body.dark-mode .ib-recent-activity-card h2,
+body.dark-mode .ib-dashboard h2{
+
+    color:#FFFFFF !important;
+    font-weight:700;
+
+}
+
+/* ==========================================================
+   Links
+==========================================================*/
+
+body.dark-mode a{
+
+    color:#60A5FA;
+
+}
+
+body.dark-mode a:hover{
+
+    color:#93C5FD;
+
+}
