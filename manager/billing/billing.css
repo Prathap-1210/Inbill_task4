@@ -1,0 +1,3112 @@
+/*======================================================================
+    InBill Billing Management CSS
+    PART 1
+    Layout • Cards • Forms • Search
+======================================================================*/
+
+
+/*======================================================================
+    BILLING PAGE
+======================================================================*/
+
+.ib-dashboard-content{
+    min-height:calc(100vh - 80px);
+    padding:32px;
+    background:var(--bg-color);
+    overflow-x:hidden;
+    overflow-y:auto;
+}
+
+
+/*======================================================================
+    PAGE HEADER
+======================================================================*/
+
+.ib-page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:24px;
+    margin-bottom:32px;
+}
+
+.ib-page-header h1{
+    margin:0;
+    font-size:42px;
+    font-weight:700;
+    line-height:1.2;
+    color:var(--heading-color);
+}
+
+.ib-page-header p{
+    margin:8px 0 0;
+    font-size:16px;
+    line-height:1.6;
+    color:var(--text-color);
+}
+
+
+/*======================================================================
+    HEADER BUTTONS
+======================================================================*/
+
+.ib-header-buttons{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+
+/*======================================================================
+    MAIN BILLING GRID
+======================================================================*/
+
+.ib-billing-layout{
+    display:grid;
+    grid-template-columns:minmax(0,2fr) minmax(360px,420px);
+    gap:30px;
+    align-items:start;
+}
+
+.ib-billing-left,
+.ib-billing-right{
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+}
+
+.ib-billing-left{
+    min-width:0;
+}
+
+.ib-billing-right{
+    position:sticky;
+    top:24px;
+    align-self:start;
+}
+
+
+/*======================================================================
+    UNIVERSAL CARD
+======================================================================*/
+
+.ib-card{
+    position:relative;
+
+    background:var(--card-color);
+
+    border:1px solid var(--border-color);
+    border-radius:22px;
+
+    padding:28px;
+
+    box-shadow:0 8px 28px rgba(15,23,42,.06);
+
+    transition:
+        transform .30s ease,
+        box-shadow .30s ease,
+        border-color .30s ease;
+}
+
+.ib-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 16px 35px rgba(15,23,42,.10);
+}
+
+
+/*======================================================================
+    CARD HEADER
+======================================================================*/
+
+.ib-card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:24px;
+}
+
+.ib-card-header h2{
+    margin:0;
+    font-size:24px;
+    font-weight:700;
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    FORM GRID
+======================================================================*/
+
+.ib-form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:22px;
+}
+
+
+/*======================================================================
+    FORM GROUP
+======================================================================*/
+
+.ib-form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.ib-form-group label{
+    margin-bottom:10px;
+    font-size:15px;
+    font-weight:600;
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    FORM CONTROLS
+======================================================================*/
+
+.ib-form-group input,
+.ib-form-group select,
+.ib-form-group textarea{
+
+    width:100%;
+
+    border:1px solid var(--border-color);
+    border-radius:16px;
+
+    background:var(--card-color);
+
+    color:var(--heading-color);
+
+    outline:none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease;
+}
+
+.ib-form-group input,
+.ib-form-group select{
+    height:54px;
+    padding:0 18px;
+}
+
+.ib-form-group textarea{
+    min-height:120px;
+    padding:16px 18px;
+    resize:vertical;
+    line-height:1.6;
+}
+
+.ib-form-group input::placeholder,
+.ib-form-group textarea::placeholder{
+    color:#94A3B8;
+}
+
+.ib-form-group input:focus,
+.ib-form-group select:focus,
+.ib-form-group textarea:focus{
+
+    border-color:#3B82F6;
+
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,.15);
+
+}
+
+
+/*======================================================================
+    PRODUCT SEARCH
+======================================================================*/
+
+.ib-product-search{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    margin-bottom:24px;
+}
+
+
+/*======================================================================
+    SEARCH BOX
+======================================================================*/
+
+.ib-search-box{
+    position:relative;
+}
+
+.ib-search-box .material-icons{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#94A3B8;
+    font-size:22px;
+    pointer-events:none;
+}
+
+.ib-search-box input{
+
+    width:100%;
+    height:56px;
+
+    padding:0 20px 0 54px;
+
+    border:1px solid var(--border-color);
+    border-radius:16px;
+
+    background:var(--card-color);
+
+    color:var(--heading-color);
+
+    outline:none;
+
+    transition:
+        border-color .30s ease,
+        box-shadow .30s ease;
+}
+
+.ib-search-box input::placeholder{
+    color:#94A3B8;
+}
+
+.ib-search-box input:focus{
+
+    border-color:#3B82F6;
+
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,.12);
+
+}
+
+
+/*======================================================================
+    CARD ANIMATION
+======================================================================*/
+
+.ib-card{
+    animation:ibCardFade .35s ease both;
+}
+
+@keyframes ibCardFade{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+
+}
+
+
+/*======================================================================
+    RESPONSIVE
+======================================================================*/
+
+@media (max-width:1200px){
+
+    .ib-dashboard-content{
+        padding:24px;
+    }
+
+    .ib-page-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .ib-header-buttons{
+        width:100%;
+    }
+
+}
+
+@media (max-width:992px){
+
+    .ib-billing-layout{
+        grid-template-columns:1fr;
+    }
+
+    .ib-billing-right{
+        position:static;
+    }
+
+}
+
+@media (max-width:768px){
+
+    .ib-dashboard-content{
+        padding:20px;
+    }
+
+    .ib-page-header h1{
+        font-size:34px;
+    }
+
+    .ib-form-grid,
+    .ib-product-search{
+        grid-template-columns:1fr;
+    }
+
+    .ib-billing-actions{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media (max-width:576px){
+
+    .ib-card{
+        padding:20px;
+    }
+
+    .ib-page-header h1{
+        font-size:28px;
+    }
+
+    .ib-card-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-card{
+    background:var(--card-color);
+    border-color:var(--border-color);
+}
+
+body.dark-mode .ib-form-group input,
+body.dark-mode .ib-form-group select,
+body.dark-mode .ib-form-group textarea,
+body.dark-mode .ib-search-box input{
+
+    background:#273449;
+    color:#FFFFFF;
+    border-color:#475569;
+
+}
+
+body.dark-mode .ib-search-box .material-icons{
+    color:#94A3B8;
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 2
+    Product List • Product Table • Cart Table
+======================================================================*/
+
+
+/*======================================================================
+    PRODUCT LIST CONTAINER
+======================================================================*/
+
+.ib-product-list{
+    width:100%;
+    max-height:520px;
+    overflow-x:auto;
+    overflow-y:auto;
+
+    background:var(--card-color);
+
+    border:1px solid var(--border-color);
+    border-radius:18px;
+}
+
+
+/*======================================================================
+    PRODUCT TABLE
+======================================================================*/
+
+.ib-product-table{
+    width:100%;
+    min-width:100%;
+    table-layout:auto;
+    border-collapse:collapse;
+}
+
+
+/*======================================================================
+    PRODUCT TABLE HEADER
+======================================================================*/
+
+.ib-product-table thead{
+    position:sticky;
+    top:0;
+    z-index:5;
+
+    background:var(--card-color);
+
+    border-bottom:1px solid var(--border-color);
+}
+
+.ib-product-table th{
+    padding:18px 20px;
+
+    text-align:left;
+    white-space:normal;
+    word-break:break-word;
+
+    font-size:14px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    PRODUCT TABLE BODY
+======================================================================*/
+
+.ib-product-table td{
+    padding:18px 20px;
+
+    vertical-align:middle;
+
+    color:var(--text-color);
+
+    border-bottom:1px solid var(--border-color);
+    word-break:break-word;
+}
+
+.ib-product-table tbody tr{
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.ib-product-table tbody tr:hover{
+    background:rgba(59,130,246,.05);
+}
+
+
+/*======================================================================
+    ADD PRODUCT BUTTON
+======================================================================*/
+
+.ib-add-product{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:10px 18px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#3B82F6;
+    color:#FFFFFF;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:all .3s ease;
+}
+
+.ib-add-product:hover{
+    background:#2563EB;
+    transform:translateY(-2px);
+}
+
+.ib-add-product:active{
+    transform:scale(.97);
+}
+
+
+/*======================================================================
+    CURRENT BILL TABLE
+======================================================================*/
+
+.ib-cart-table{
+    width:100%;
+    table-layout:auto;
+    border-collapse:collapse;
+    margin-bottom:24px;
+}
+
+.ib-cart-table thead{
+    background:var(--card-color);
+    border-bottom:1px solid var(--border-color);
+}
+
+.ib-cart-table th{
+    padding:18px 20px;
+
+    text-align:left;
+
+    font-size:14px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-cart-table td{
+    padding:18px 20px;
+
+    color:var(--text-color);
+
+    vertical-align:middle;
+
+    border-bottom:1px solid var(--border-color);
+}
+
+.ib-cart-table tbody tr{
+    transition:background .25s ease;
+}
+
+.ib-cart-table tbody tr:hover{
+    background:rgba(59,130,246,.05);
+}
+
+
+/*======================================================================
+    QUANTITY CONTROL
+======================================================================*/
+
+.ib-qty-control{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+
+/*======================================================================
+    QUANTITY BUTTON
+======================================================================*/
+
+.ib-qty-btn{
+    width:38px;
+    height:38px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    border-radius:12px;
+
+    background:#EEF4FF;
+    color:#3B82F6;
+
+    cursor:pointer;
+
+    transition:all .25s ease;
+}
+
+.ib-qty-btn:hover{
+    background:#3B82F6;
+    color:#FFFFFF;
+}
+
+.ib-qty-btn:active{
+    transform:scale(.95);
+}
+
+
+/*======================================================================
+    QUANTITY INPUT
+======================================================================*/
+
+.ib-qty-input{
+    width:60px;
+    height:38px;
+
+    text-align:center;
+
+    border:1px solid var(--border-color);
+    border-radius:12px;
+
+    background:var(--card-color);
+
+    color:var(--heading-color);
+
+    font-weight:600;
+
+    outline:none;
+}
+
+.ib-qty-input:focus{
+    border-color:#3B82F6;
+}
+
+
+/*======================================================================
+    REMOVE ITEM BUTTON
+======================================================================*/
+
+.ib-remove-item{
+    width:42px;
+    height:42px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    border-radius:12px;
+
+    background:#FEE2E2;
+    color:#EF4444;
+
+    cursor:pointer;
+
+    transition:all .3s ease;
+}
+
+.ib-remove-item:hover{
+    background:#EF4444;
+    color:#FFFFFF;
+    transform:rotate(90deg);
+}
+
+
+/*======================================================================
+    EMPTY CART
+======================================================================*/
+
+.ib-empty-cart{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    min-height:260px;
+
+    text-align:center;
+}
+
+.ib-empty-cart .material-icons{
+    font-size:72px;
+    margin-bottom:18px;
+    color:#CBD5E1;
+}
+
+.ib-empty-cart h3{
+    margin:0 0 10px;
+
+    font-size:24px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-empty-cart p{
+    margin:0;
+
+    max-width:320px;
+
+    line-height:1.7;
+
+    color:var(--text-color);
+}
+
+
+/*======================================================================
+    PRODUCT SCROLLBAR
+======================================================================*/
+
+.ib-product-list::-webkit-scrollbar{
+    width:8px;
+    height:8px;
+}
+
+.ib-product-list::-webkit-scrollbar-track{
+    background:#EEF2F7;
+}
+
+.ib-product-list::-webkit-scrollbar-thumb{
+    background:#CBD5E1;
+    border-radius:999px;
+}
+
+.ib-product-list::-webkit-scrollbar-thumb:hover{
+    background:#94A3B8;
+}
+
+
+/*======================================================================
+    TABLE ROW ANIMATION
+======================================================================*/
+
+.ib-product-table tbody tr,
+.ib-cart-table tbody tr{
+
+    animation:ibRowFade .25s ease both;
+
+}
+
+@keyframes ibRowFade{
+
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-product-list{
+    border-color:#334155;
+}
+
+body.dark-mode .ib-product-table thead,
+body.dark-mode .ib-cart-table thead{
+    background:#334155;
+}
+
+body.dark-mode .ib-product-table td,
+body.dark-mode .ib-cart-table td{
+    color:var(--heading-color);
+    border-color:#475569;
+}
+
+body.dark-mode .ib-product-table tbody tr:hover,
+body.dark-mode .ib-cart-table tbody tr:hover{
+    background:rgba(59,130,246,.08);
+}
+
+body.dark-mode .ib-qty-input{
+    background:#273449;
+    border-color:#475569;
+    color:#FFFFFF;
+}
+
+body.dark-mode .ib-qty-btn{
+    background:#1E293B;
+    color:#60A5FA;
+}
+
+body.dark-mode .ib-remove-item{
+    background:#3F1D1D;
+    color:#F87171;
+}
+
+body.dark-mode .ib-empty-cart p{
+    color:#CBD5E1;
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 3A
+    Bill Summary • GST • Discount • Grand Total
+======================================================================*/
+
+
+/*======================================================================
+    BILL SUMMARY
+======================================================================*/
+
+.ib-bill-summary{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+
+    margin-top:20px;
+    padding-top:20px;
+
+    border-top:2px dashed var(--border-color);
+}
+
+
+/*======================================================================
+    SUMMARY ROW
+======================================================================*/
+
+.ib-summary-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    min-height:42px;
+
+    font-size:15px;
+    color:var(--text-color);
+}
+
+.ib-summary-row span:first-child{
+    font-weight:500;
+}
+
+.ib-summary-row span:last-child{
+    font-weight:600;
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    SUBTOTAL
+======================================================================*/
+
+.ib-subtotal{
+    font-size:17px;
+    font-weight:600;
+}
+
+
+/*======================================================================
+    GST SECTION
+======================================================================*/
+
+.ib-tax-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.ib-tax-value{
+    font-weight:600;
+    color:#10B981;
+}
+
+
+/*======================================================================
+    DISCOUNT ROW
+======================================================================*/
+
+.ib-discount-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+
+/*======================================================================
+    DISCOUNT INPUT
+======================================================================*/
+
+.ib-discount-box{
+    width:150px;
+}
+
+.ib-discount-box input{
+    width:100%;
+    height:48px;
+
+    padding:0 16px;
+
+    text-align:right;
+
+    background:var(--card-color);
+
+    border:1px solid var(--border-color);
+    border-radius:14px;
+
+    color:var(--heading-color);
+
+    font-size:15px;
+    font-weight:600;
+
+    outline:none;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.ib-discount-box input::placeholder{
+    color:#94A3B8;
+}
+
+.ib-discount-box input:focus{
+    border-color:#3B82F6;
+    box-shadow:0 0 0 4px rgba(59,130,246,.15);
+}
+
+
+/*======================================================================
+    COUPON LABEL
+======================================================================*/
+
+.ib-discount-label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    font-weight:600;
+}
+
+.ib-discount-label .material-icons{
+    font-size:18px;
+    color:#3B82F6;
+}
+
+
+/*======================================================================
+    DIVIDER
+======================================================================*/
+
+.ib-summary-divider{
+    width:100%;
+    border-top:1px dashed var(--border-color);
+}
+
+
+/*======================================================================
+    GRAND TOTAL
+======================================================================*/
+
+.ib-grand-total{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:8px;
+    padding-top:20px;
+
+    border-top:2px solid var(--border-color);
+}
+
+.ib-grand-total h3{
+    margin:0;
+
+    font-size:22px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-grand-total strong{
+    font-size:30px;
+    font-weight:700;
+    color:#3B82F6;
+}
+
+
+/*======================================================================
+    TOTAL HIGHLIGHT
+======================================================================*/
+
+.ib-grand-total strong::before{
+    content:"₹ ";
+    font-size:22px;
+}
+
+
+/*======================================================================
+    SAVINGS MESSAGE
+======================================================================*/
+
+.ib-savings{
+    margin-top:12px;
+
+    text-align:right;
+
+    font-size:14px;
+    font-weight:600;
+
+    color:#16A34A;
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-summary-row{
+    color:#E2E8F0;
+}
+
+body.dark-mode .ib-summary-row span:last-child{
+    color:#FFFFFF;
+}
+
+body.dark-mode .ib-grand-total{
+    border-color:#475569;
+}
+
+body.dark-mode .ib-summary-divider{
+    border-color:#475569;
+}
+
+body.dark-mode .ib-discount-box input{
+    background:#273449;
+    border-color:#475569;
+    color:#FFFFFF;
+}
+
+body.dark-mode .ib-tax-value{
+    color:#34D399;
+}
+
+body.dark-mode .ib-savings{
+    color:#4ADE80;
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 3B
+    Payment Card • Payment Method • Bill Actions
+======================================================================*/
+
+
+/*======================================================================
+    PAYMENT CARD
+======================================================================*/
+
+.ib-payment-card{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+
+    margin-top:28px;
+    padding-top:24px;
+
+    border-top:2px dashed var(--border-color);
+}
+
+.ib-payment-card h3{
+    margin:0;
+    font-size:22px;
+    font-weight:700;
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    PAYMENT FORM
+======================================================================*/
+
+.ib-payment-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+
+/*======================================================================
+    PAYMENT METHOD
+======================================================================*/
+
+.ib-payment-method{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.ib-payment-method label{
+    font-size:15px;
+    font-weight:600;
+    color:var(--heading-color);
+}
+
+.ib-payment-method select{
+    width:100%;
+    height:52px;
+
+    padding:0 16px;
+
+    background:var(--card-color);
+
+    border:1px solid var(--border-color);
+    border-radius:14px;
+
+    color:var(--heading-color);
+
+    outline:none;
+
+    transition:border-color .25s ease,
+               box-shadow .25s ease;
+}
+
+.ib-payment-method select:focus{
+    border-color:#3B82F6;
+    box-shadow:0 0 0 4px rgba(59,130,246,.15);
+}
+
+
+/*======================================================================
+    PAYMENT INPUT
+======================================================================*/
+
+.ib-payment-input{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.ib-payment-input label{
+    font-size:15px;
+    font-weight:600;
+    color:var(--heading-color);
+}
+
+.ib-payment-input input{
+    width:100%;
+    height:52px;
+
+    padding:0 16px;
+
+    border:1px solid var(--border-color);
+    border-radius:14px;
+
+    background:var(--card-color);
+
+    color:var(--heading-color);
+
+    font-weight:600;
+
+    outline:none;
+
+    transition:border-color .25s ease,
+               box-shadow .25s ease;
+}
+
+.ib-payment-input input:focus{
+    border-color:#3B82F6;
+    box-shadow:0 0 0 4px rgba(59,130,246,.15);
+}
+
+
+/*======================================================================
+    BALANCE DISPLAY
+======================================================================*/
+
+.ib-balance-box{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:16px 18px;
+
+    background:rgba(59,130,246,.06);
+
+    border-radius:16px;
+}
+
+.ib-balance-box span{
+    font-size:15px;
+    font-weight:600;
+    color:var(--heading-color);
+}
+
+.ib-balance-box strong{
+    font-size:24px;
+    color:#3B82F6;
+}
+
+
+/*======================================================================
+    BILL NOTES
+======================================================================*/
+
+.ib-bill-notes{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.ib-bill-notes label{
+    font-size:15px;
+    font-weight:600;
+    color:var(--heading-color);
+}
+
+.ib-bill-notes textarea{
+    width:100%;
+    min-height:100px;
+
+    padding:16px;
+
+    resize:vertical;
+
+    border:1px solid var(--border-color);
+    border-radius:16px;
+
+    background:var(--card-color);
+
+    color:var(--heading-color);
+
+    outline:none;
+
+    transition:border-color .25s ease,
+               box-shadow .25s ease;
+}
+
+.ib-bill-notes textarea:focus{
+    border-color:#3B82F6;
+    box-shadow:0 0 0 4px rgba(59,130,246,.15);
+}
+
+
+/*======================================================================
+    BILL ACTION BUTTONS
+======================================================================*/
+
+.ib-billing-actions{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:16px;
+
+    margin-top:28px;
+}
+
+.ib-billing-actions button{
+    height:54px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+
+    border:none;
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:15px;
+    font-weight:600;
+
+    transition:all .3s ease;
+}
+
+.ib-billing-actions button:hover{
+    transform:translateY(-2px);
+}
+
+.ib-billing-actions button:active{
+    transform:scale(.97);
+}
+
+
+/*======================================================================
+    PAYMENT BADGES
+======================================================================*/
+
+.ib-payment-badge{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+
+    min-width:90px;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.ib-payment-badge.cash{
+    background:#DCFCE7;
+    color:#15803D;
+}
+
+.ib-payment-badge.card{
+    background:#F3E8FF;
+    color:#7C3AED;
+}
+
+.ib-payment-badge.upi{
+    background:#DBEAFE;
+    color:#1D4ED8;
+}
+
+.ib-payment-badge.wallet{
+    background:#FEF3C7;
+    color:#B45309;
+}
+
+
+/*======================================================================
+    BILL STATUS
+======================================================================*/
+
+.ib-status{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    min-width:110px;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.ib-status.success{
+    background:#DCFCE7;
+    color:#15803D;
+}
+
+.ib-status.pending{
+    background:#FEF3C7;
+    color:#B45309;
+}
+
+.ib-status.cancelled{
+    background:#FEE2E2;
+    color:#B91C1C;
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-payment-method select,
+body.dark-mode .ib-payment-input input,
+body.dark-mode .ib-bill-notes textarea{
+    background:#273449;
+    border-color:#475569;
+    color:#FFFFFF;
+}
+
+body.dark-mode .ib-balance-box{
+    background:rgba(59,130,246,.10);
+}
+
+body.dark-mode .ib-payment-badge.cash{
+    background:#14532D;
+    color:#DCFCE7;
+}
+
+body.dark-mode .ib-payment-badge.card{
+    background:#581C87;
+    color:#F3E8FF;
+}
+
+body.dark-mode .ib-payment-badge.upi{
+    background:#1E3A8A;
+    color:#DBEAFE;
+}
+
+body.dark-mode .ib-payment-badge.wallet{
+    background:#78350F;
+    color:#FEF3C7;
+}
+
+body.dark-mode .ib-status.success{
+    background:#14532D;
+    color:#DCFCE7;
+}
+
+body.dark-mode .ib-status.pending{
+    background:#78350F;
+    color:#FEF3C7;
+}
+
+body.dark-mode .ib-status.cancelled{
+    background:#7F1D1D;
+    color:#FECACA;
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 4A
+    Invoice Modal • Invoice Preview • Company Details
+======================================================================*/
+
+
+/*======================================================================
+    INVOICE MODAL
+======================================================================*/
+
+.ib-invoice-modal{
+    width:min(95%,960px);
+    max-height:90vh;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow:hidden;
+
+    background:var(--card-color);
+
+    border:1px solid var(--border-color);
+    border-radius:24px;
+
+    box-shadow:0 20px 50px rgba(15,23,42,.18);
+}
+
+
+/*======================================================================
+    INVOICE PREVIEW
+======================================================================*/
+
+.ib-invoice-preview{
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:36px;
+
+    background:var(--card-color);
+}
+
+
+/*======================================================================
+    INVOICE HEADER
+======================================================================*/
+
+.ib-invoice-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    gap:32px;
+
+    margin-bottom:32px;
+    padding-bottom:24px;
+
+    border-bottom:2px dashed var(--border-color);
+}
+
+
+/*======================================================================
+    COMPANY INFORMATION
+======================================================================*/
+
+.ib-company-details{
+    flex:1;
+}
+
+.ib-company-details h2{
+    margin:0;
+
+    font-size:30px;
+    font-weight:700;
+
+    color:#3B82F6;
+}
+
+.ib-company-details h4{
+    margin:8px 0 14px;
+
+    font-size:17px;
+    font-weight:600;
+
+    color:var(--heading-color);
+}
+
+.ib-company-details p{
+    margin:6px 0;
+
+    font-size:15px;
+    line-height:1.8;
+
+    color:var(--text-color);
+}
+
+
+/*======================================================================
+    INVOICE INFORMATION
+======================================================================*/
+
+.ib-invoice-info{
+    min-width:240px;
+
+    text-align:right;
+}
+
+.ib-invoice-info h3{
+    margin:0 0 16px;
+
+    font-size:28px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-invoice-info p{
+    margin:8px 0;
+
+    font-size:15px;
+
+    color:var(--text-color);
+}
+
+.ib-invoice-info strong{
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    CUSTOMER SECTION
+======================================================================*/
+
+.ib-customer-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:28px;
+
+    margin-bottom:34px;
+}
+
+
+/*======================================================================
+    CUSTOMER CARD
+======================================================================*/
+
+.ib-customer-card{
+    padding:22px;
+
+    border:1px solid var(--border-color);
+    border-radius:18px;
+
+    background:rgba(59,130,246,.03);
+}
+
+.ib-customer-card h4{
+    margin:0 0 14px;
+
+    font-size:18px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-customer-card p{
+    margin:8px 0;
+
+    font-size:15px;
+    line-height:1.7;
+
+    color:var(--text-color);
+}
+
+.ib-customer-card strong{
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    COMPANY LOGO
+======================================================================*/
+
+.ib-company-logo{
+    width:72px;
+    height:72px;
+
+    object-fit:contain;
+
+    margin-bottom:18px;
+}
+
+
+/*======================================================================
+    INVOICE NUMBER
+======================================================================*/
+
+.ib-invoice-number{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:8px 16px;
+
+    margin-bottom:12px;
+
+    border-radius:999px;
+
+    background:#DBEAFE;
+
+    color:#1D4ED8;
+
+    font-size:14px;
+    font-weight:700;
+}
+
+
+/*======================================================================
+    SCROLLBAR
+======================================================================*/
+
+.ib-invoice-preview::-webkit-scrollbar{
+    width:8px;
+}
+
+.ib-invoice-preview::-webkit-scrollbar-track{
+    background:#EEF2F7;
+}
+
+.ib-invoice-preview::-webkit-scrollbar-thumb{
+    background:#CBD5E1;
+    border-radius:999px;
+}
+
+.ib-invoice-preview::-webkit-scrollbar-thumb:hover{
+    background:#94A3B8;
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-invoice-modal,
+body.dark-mode .ib-invoice-preview{
+    background:var(--card-color);
+}
+
+body.dark-mode .ib-company-details p,
+body.dark-mode .ib-invoice-info p,
+body.dark-mode .ib-customer-card p{
+    color:#CBD5E1;
+}
+
+body.dark-mode .ib-customer-card{
+    background:rgba(59,130,246,.08);
+    border-color:#475569;
+}
+
+body.dark-mode .ib-invoice-number{
+    background:#1E3A8A;
+    color:#DBEAFE;
+}
+
+body.dark-mode .ib-invoice-preview::-webkit-scrollbar-track{
+    background:#0F172A;
+}
+
+body.dark-mode .ib-invoice-preview::-webkit-scrollbar-thumb{
+    background:#475569;
+}
+
+body.dark-mode .ib-invoice-preview::-webkit-scrollbar-thumb:hover{
+    background:#64748B;
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 4B
+    Invoice Table • Invoice Total • Footer • Print
+======================================================================*/
+
+
+/*======================================================================
+    INVOICE TABLE
+======================================================================*/
+
+.ib-invoice-table{
+    width:100%;
+    margin-bottom:30px;
+    border-collapse:collapse;
+}
+
+.ib-invoice-table thead{
+    background:rgba(59,130,246,.08);
+}
+
+.ib-invoice-table th{
+    padding:16px 18px;
+    text-align:left;
+
+    font-size:14px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-invoice-table td{
+    padding:16px 18px;
+    vertical-align:middle;
+
+    color:var(--text-color);
+
+    border-bottom:1px solid var(--border-color);
+}
+
+.ib-invoice-table tbody tr{
+    transition:background .25s ease;
+}
+
+.ib-invoice-table tbody tr:hover{
+    background:rgba(59,130,246,.04);
+}
+
+
+/*======================================================================
+    TABLE ALIGNMENT
+======================================================================*/
+
+.ib-invoice-table th:nth-child(2),
+.ib-invoice-table td:nth-child(2),
+.ib-invoice-table th:nth-child(3),
+.ib-invoice-table td:nth-child(3),
+.ib-invoice-table th:nth-child(4),
+.ib-invoice-table td:nth-child(4),
+.ib-invoice-table th:last-child,
+.ib-invoice-table td:last-child{
+
+    text-align:right;
+
+}
+
+
+/*======================================================================
+    TOTAL SECTION
+======================================================================*/
+
+.ib-invoice-total{
+    width:340px;
+    margin-left:auto;
+}
+
+.ib-invoice-total .ib-summary-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:14px;
+
+    font-size:15px;
+}
+
+.ib-invoice-total .ib-summary-row strong{
+    font-weight:700;
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    GRAND TOTAL
+======================================================================*/
+
+.ib-invoice-grand-total{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:16px;
+    padding-top:18px;
+
+    border-top:2px solid var(--border-color);
+}
+
+.ib-invoice-grand-total h3{
+    margin:0;
+
+    font-size:22px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-invoice-grand-total strong{
+    font-size:28px;
+    font-weight:700;
+    color:#3B82F6;
+}
+
+
+/*======================================================================
+    FOOTER
+======================================================================*/
+
+.ib-invoice-footer{
+    margin-top:40px;
+    padding-top:24px;
+
+    text-align:center;
+
+    border-top:2px dashed var(--border-color);
+
+    font-size:15px;
+    line-height:1.8;
+
+    color:var(--text-color);
+}
+
+.ib-invoice-footer strong{
+    color:var(--heading-color);
+}
+
+
+/*======================================================================
+    PAYMENT STATUS
+======================================================================*/
+
+.ib-paid{
+    color:#16A34A;
+    font-weight:700;
+}
+
+.ib-pending{
+    color:#F59E0B;
+    font-weight:700;
+}
+
+.ib-cancelled{
+    color:#DC2626;
+    font-weight:700;
+}
+
+
+/*======================================================================
+    PRINT
+======================================================================*/
+
+@media print{
+
+    body{
+        background:#FFFFFF;
+    }
+
+    .ib-modal-header,
+    .ib-modal-footer,
+    .ib-close-modal,
+    .ib-print-hidden{
+
+        display:none !important;
+
+    }
+
+    .ib-invoice-modal{
+
+        width:100%;
+        max-width:none;
+
+        border:none;
+        border-radius:0;
+
+        box-shadow:none;
+
+    }
+
+    .ib-invoice-preview{
+
+        overflow:visible;
+        max-height:none;
+
+        padding:0;
+
+    }
+
+    .ib-invoice-table tbody tr:hover{
+        background:transparent;
+    }
+
+}
+
+
+/*======================================================================
+    RESPONSIVE
+======================================================================*/
+
+@media(max-width:768px){
+
+    .ib-invoice-header{
+        flex-direction:column;
+        gap:24px;
+    }
+
+    .ib-invoice-info{
+        text-align:left;
+        width:100%;
+    }
+
+    .ib-customer-section{
+        grid-template-columns:1fr;
+    }
+
+    .ib-invoice-total{
+        width:100%;
+    }
+
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-invoice-table thead{
+    background:#334155;
+}
+
+body.dark-mode .ib-invoice-table td{
+    color:#F8FAFC;
+    border-color:#475569;
+}
+
+body.dark-mode .ib-invoice-table tbody tr:hover{
+    background:rgba(59,130,246,.08);
+}
+
+body.dark-mode .ib-invoice-grand-total{
+    border-color:#475569;
+}
+
+body.dark-mode .ib-invoice-footer{
+    color:#CBD5E1;
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 5A
+    Success Modal • Barcode Scanner
+======================================================================*/
+
+
+/*======================================================================
+    SUCCESS MODAL
+======================================================================*/
+
+.ib-success-modal{
+    width:min(95%,520px);
+
+    background:var(--card-color);
+
+    border:1px solid var(--border-color);
+    border-radius:24px;
+
+    padding:42px 36px;
+
+    text-align:center;
+
+    box-shadow:0 20px 50px rgba(15,23,42,.18);
+
+    animation:ibModalZoom .35s ease;
+}
+
+
+/*======================================================================
+    SUCCESS ICON
+======================================================================*/
+
+.ib-success-icon{
+    width:96px;
+    height:96px;
+
+    margin:0 auto 24px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:#DCFCE7;
+    color:#16A34A;
+}
+
+.ib-success-icon span{
+    font-size:58px;
+}
+
+
+/*======================================================================
+    SUCCESS CONTENT
+======================================================================*/
+
+.ib-success-modal h2{
+    margin:0 0 14px;
+
+    font-size:30px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-success-modal p{
+    margin:0;
+
+    line-height:1.8;
+
+    color:var(--text-color);
+}
+
+
+/*======================================================================
+    SUCCESS ACTIONS
+======================================================================*/
+
+.ib-success-actions{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+
+    gap:16px;
+
+    margin-top:32px;
+}
+
+.ib-success-actions button{
+    min-width:160px;
+}
+
+
+/*======================================================================
+    BARCODE SCANNER
+======================================================================*/
+
+.ib-scanner-area{
+    min-height:360px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+
+/*======================================================================
+    SCANNER ICON
+======================================================================*/
+
+.ib-scanner-area span{
+    margin-bottom:22px;
+
+    font-size:92px;
+
+    color:#3B82F6;
+}
+
+
+/*======================================================================
+    SCANNER CONTENT
+======================================================================*/
+
+.ib-scanner-area h3{
+    margin:0 0 12px;
+
+    font-size:24px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-scanner-area p{
+    max-width:420px;
+
+    margin:0;
+
+    line-height:1.8;
+
+    color:var(--text-color);
+}
+
+
+/*======================================================================
+    SCANNER BUTTONS
+======================================================================*/
+
+.ib-scanner-actions{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+
+    gap:16px;
+
+    margin-top:30px;
+}
+
+
+/*======================================================================
+    MODAL ANIMATION
+======================================================================*/
+
+@keyframes ibModalZoom{
+
+    from{
+
+        opacity:0;
+        transform:scale(.94);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
+
+
+/*======================================================================
+    RESPONSIVE
+======================================================================*/
+
+@media(max-width:768px){
+
+    .ib-success-actions,
+    .ib-scanner-actions{
+
+        flex-direction:column;
+
+    }
+
+    .ib-success-actions button,
+    .ib-scanner-actions button{
+
+        width:100%;
+
+    }
+
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-success-modal{
+
+    background:var(--card-color);
+
+    border-color:var(--border-color);
+
+}
+
+body.dark-mode .ib-success-modal p,
+body.dark-mode .ib-scanner-area p{
+
+    color:#CBD5E1;
+
+}
+
+body.dark-mode .ib-success-icon{
+
+    background:#14532D;
+
+    color:#4ADE80;
+
+}
+
+body.dark-mode .ib-scanner-area span{
+
+    color:#60A5FA;
+
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 5B-1
+    Loading Overlay • Loader • Toast Notifications
+======================================================================*/
+
+
+/*======================================================================
+    LOADING OVERLAY
+======================================================================*/
+
+.ib-loading-overlay{
+    position:fixed;
+    inset:0;
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(15,23,42,.20);
+    backdrop-filter:blur(6px);
+
+    z-index:9999;
+}
+
+.ib-loading-overlay.active{
+    display:flex;
+}
+
+
+/*======================================================================
+    LOADER BOX
+======================================================================*/
+
+.ib-loader-box{
+    width:230px;
+
+    padding:32px;
+
+    text-align:center;
+
+    background:var(--card-color);
+
+    border:1px solid var(--border-color);
+    border-radius:22px;
+
+    box-shadow:0 20px 45px rgba(15,23,42,.18);
+}
+
+.ib-loader-box h3{
+    margin:20px 0 8px;
+
+    font-size:20px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-loader-box p{
+    margin:0;
+
+    font-size:15px;
+    line-height:1.6;
+
+    color:var(--text-color);
+}
+
+
+/*======================================================================
+    SPINNER
+======================================================================*/
+
+.ib-loader{
+    width:70px;
+    height:70px;
+
+    margin:0 auto;
+
+    border:7px solid rgba(59,130,246,.15);
+    border-top-color:#3B82F6;
+
+    border-radius:50%;
+
+    animation:ibLoaderSpin .8s linear infinite;
+}
+
+
+/*======================================================================
+    TOAST CONTAINER
+======================================================================*/
+
+.ib-toast-container{
+    position:fixed;
+
+    top:24px;
+    right:24px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:16px;
+
+    z-index:10000;
+}
+
+
+/*======================================================================
+    TOAST
+======================================================================*/
+
+.ib-toast{
+    min-width:340px;
+    max-width:420px;
+
+    padding:18px 20px;
+
+    background:var(--card-color);
+
+    border-left:5px solid #3B82F6;
+    border-radius:18px;
+
+    box-shadow:0 12px 30px rgba(15,23,42,.15);
+
+    animation:ibToastSlide .35s ease;
+}
+
+
+/*======================================================================
+    TOAST TYPES
+======================================================================*/
+
+.ib-toast.success{
+    border-left-color:#22C55E;
+}
+
+.ib-toast.error{
+    border-left-color:#EF4444;
+}
+
+.ib-toast.warning{
+    border-left-color:#F59E0B;
+}
+
+.ib-toast.info{
+    border-left-color:#3B82F6;
+}
+
+
+/*======================================================================
+    TOAST CONTENT
+======================================================================*/
+
+.ib-toast-title{
+    margin-bottom:6px;
+
+    font-size:15px;
+    font-weight:700;
+
+    color:var(--heading-color);
+}
+
+.ib-toast-message{
+    font-size:14px;
+    line-height:1.6;
+
+    color:var(--text-color);
+}
+
+
+/*======================================================================
+    ANIMATIONS
+======================================================================*/
+
+@keyframes ibLoaderSpin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+@keyframes ibToastSlide{
+
+    from{
+        opacity:0;
+        transform:translateX(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+}
+
+
+/*======================================================================
+    RESPONSIVE
+======================================================================*/
+
+@media(max-width:576px){
+
+    .ib-toast-container{
+        left:16px;
+        right:16px;
+        top:16px;
+    }
+
+    .ib-toast{
+        min-width:100%;
+        max-width:100%;
+    }
+
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-loader-box{
+    background:var(--card-color);
+    border-color:var(--border-color);
+}
+
+body.dark-mode .ib-loader{
+    border-color:#334155;
+    border-top-color:#3B82F6;
+}
+
+body.dark-mode .ib-toast{
+    background:var(--card-color);
+    color:var(--heading-color);
+}
+
+body.dark-mode .ib-toast-message{
+    color:#CBD5E1;
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 5B-2
+    Floating Buttons • Utilities • Animations
+======================================================================*/
+
+
+/*======================================================================
+    FLOATING ACTION BUTTON
+======================================================================*/
+
+.ib-floating-button{
+    position:fixed;
+    right:28px;
+    bottom:28px;
+
+    width:64px;
+    height:64px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    border-radius:50%;
+
+    background:#3B82F6;
+    color:#FFFFFF;
+
+    cursor:pointer;
+
+    box-shadow:0 12px 30px rgba(59,130,246,.35);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+
+    z-index:1200;
+}
+
+.ib-floating-button:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 18px 40px rgba(59,130,246,.40);
+}
+
+.ib-floating-button:active{
+    transform:scale(.96);
+}
+
+
+/*======================================================================
+    SECONDARY FLOATING BUTTON
+======================================================================*/
+
+.ib-floating-button.secondary{
+    bottom:108px;
+    background:#10B981;
+}
+
+.ib-floating-button.secondary:hover{
+    background:#059669;
+}
+
+
+/*======================================================================
+    COMMON ANIMATIONS
+======================================================================*/
+
+@keyframes ibFadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+@keyframes ibFadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes ibScaleIn{
+
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+@keyframes ibPulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.05);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+
+/*======================================================================
+    REUSABLE ANIMATION CLASSES
+======================================================================*/
+
+.ib-fade-in{
+    animation:ibFadeIn .35s ease both;
+}
+
+.ib-fade-up{
+    animation:ibFadeUp .35s ease both;
+}
+
+.ib-scale-in{
+    animation:ibScaleIn .35s ease both;
+}
+
+.ib-pulse{
+    animation:ibPulse 1.4s infinite;
+}
+
+
+/*======================================================================
+    GLOBAL CUSTOM SCROLLBAR
+======================================================================*/
+
+.ib-dashboard-content::-webkit-scrollbar,
+.ib-product-list::-webkit-scrollbar,
+.ib-invoice-preview::-webkit-scrollbar{
+
+    width:8px;
+    height:8px;
+
+}
+
+.ib-dashboard-content::-webkit-scrollbar-track,
+.ib-product-list::-webkit-scrollbar-track,
+.ib-invoice-preview::-webkit-scrollbar-track{
+
+    background:#EEF2F7;
+
+}
+
+.ib-dashboard-content::-webkit-scrollbar-thumb,
+.ib-product-list::-webkit-scrollbar-thumb,
+.ib-invoice-preview::-webkit-scrollbar-thumb{
+
+    background:#CBD5E1;
+    border-radius:999px;
+
+}
+
+.ib-dashboard-content::-webkit-scrollbar-thumb:hover,
+.ib-product-list::-webkit-scrollbar-thumb:hover,
+.ib-invoice-preview::-webkit-scrollbar-thumb:hover{
+
+    background:#94A3B8;
+
+}
+
+
+/*======================================================================
+    UTILITY CLASSES
+======================================================================*/
+
+.ib-hidden{
+    display:none !important;
+}
+
+.ib-flex{
+    display:flex;
+}
+
+.ib-inline-flex{
+    display:inline-flex;
+}
+
+.ib-grid{
+    display:grid;
+}
+
+.ib-align-center{
+    align-items:center;
+}
+
+.ib-justify-center{
+    justify-content:center;
+}
+
+.ib-space-between{
+    justify-content:space-between;
+}
+
+.ib-text-center{
+    text-align:center;
+}
+
+.ib-text-right{
+    text-align:right;
+}
+
+.ib-fw-bold{
+    font-weight:700;
+}
+
+.ib-w-100{
+    width:100%;
+}
+
+.ib-h-100{
+    height:100%;
+}
+
+.ib-rounded{
+    border-radius:16px;
+}
+
+.ib-shadow{
+    box-shadow:0 8px 24px rgba(15,23,42,.08);
+}
+
+.ib-mt-10{
+    margin-top:10px;
+}
+
+.ib-mt-20{
+    margin-top:20px;
+}
+
+.ib-mb-20{
+    margin-bottom:20px;
+}
+
+.ib-gap-10{
+    gap:10px;
+}
+
+.ib-gap-20{
+    gap:20px;
+}
+
+
+/*======================================================================
+    RESPONSIVE
+======================================================================*/
+
+@media(max-width:576px){
+
+    .ib-floating-button{
+        width:56px;
+        height:56px;
+
+        right:20px;
+        bottom:20px;
+    }
+
+    .ib-floating-button.secondary{
+        bottom:90px;
+    }
+
+}
+
+
+/*======================================================================
+    DARK MODE
+======================================================================*/
+
+body.dark-mode .ib-dashboard-content::-webkit-scrollbar-track,
+body.dark-mode .ib-product-list::-webkit-scrollbar-track,
+body.dark-mode .ib-invoice-preview::-webkit-scrollbar-track{
+
+    background:#0F172A;
+
+}
+
+body.dark-mode .ib-dashboard-content::-webkit-scrollbar-thumb,
+body.dark-mode .ib-product-list::-webkit-scrollbar-thumb,
+body.dark-mode .ib-invoice-preview::-webkit-scrollbar-thumb{
+
+    background:#475569;
+
+}
+
+body.dark-mode .ib-dashboard-content::-webkit-scrollbar-thumb:hover,
+body.dark-mode .ib-product-list::-webkit-scrollbar-thumb:hover,
+body.dark-mode .ib-invoice-preview::-webkit-scrollbar-thumb:hover{
+
+    background:#64748B;
+
+}
+
+body.dark-mode .ib-floating-button{
+    box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+
+/*======================================================================
+    InBill Billing Management CSS
+    PART 6
+    Responsive • Print • Accessibility • Final Polish
+======================================================================*/
+
+
+/*======================================================================
+    LARGE LAPTOP
+======================================================================*/
+
+@media (max-width:1400px){
+
+    .ib-billing-layout{
+        grid-template-columns:minmax(0,1.7fr) minmax(330px,380px);
+    }
+
+}
+
+
+/*======================================================================
+    LAPTOP
+======================================================================*/
+
+@media (max-width:1200px){
+
+    .ib-dashboard-content{
+        padding:24px;
+    }
+
+    .ib-page-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .ib-header-buttons{
+        width:100%;
+        justify-content:flex-start;
+    }
+
+}
+
+
+/*======================================================================
+    TABLET
+======================================================================*/
+
+@media (max-width:992px){
+
+    .ib-billing-layout{
+        grid-template-columns:1fr;
+    }
+
+    .ib-billing-right{
+        position:static;
+        width:100%;
+    }
+
+    .ib-billing-actions{
+        grid-template-columns:1fr;
+    }
+
+    .ib-customer-section{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+/*======================================================================
+    MOBILE
+======================================================================*/
+
+@media (max-width:768px){
+
+    .ib-dashboard-content{
+        padding:20px;
+    }
+
+    .ib-page-header h1{
+        font-size:34px;
+    }
+
+    .ib-form-grid,
+    .ib-product-search{
+        grid-template-columns:1fr;
+    }
+
+    .ib-card-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .ib-invoice-header{
+        flex-direction:column;
+    }
+
+    .ib-invoice-info{
+        text-align:left;
+        width:100%;
+    }
+
+}
+
+
+/*======================================================================
+    SMALL MOBILE
+======================================================================*/
+
+@media (max-width:576px){
+
+    .ib-card{
+        padding:20px;
+    }
+
+    .ib-page-header h1{
+        font-size:28px;
+    }
+
+    .ib-product-list{
+        overflow:auto;
+    }
+
+    .ib-sales-table,
+    .ib-invoice-table{
+        min-width:720px;
+    }
+
+    .ib-product-table,
+    .ib-cart-table{
+        min-width:auto;
+        width:100%;
+    }
+
+}
+
+
+/*======================================================================
+    PRINT MODE
+======================================================================*/
+
+@media print{
+
+    body{
+        background:#FFFFFF !important;
+        color:#000000 !important;
+    }
+
+    .ib-sidebar,
+    .ib-topbar,
+    .ib-page-header,
+    .ib-product-search,
+    .ib-billing-actions,
+    .ib-toast-container,
+    .ib-loading-overlay,
+    .ib-floating-button,
+    .ib-modal-header,
+    .ib-modal-footer{
+
+        display:none !important;
+
+    }
+
+    .ib-dashboard-content{
+        margin:0;
+        padding:0;
+        background:#FFFFFF;
+        overflow:visible;
+    }
+
+    .ib-card{
+        border:none;
+        box-shadow:none;
+        padding:0;
+    }
+
+    .ib-invoice-preview{
+        background:#FFFFFF;
+        padding:0;
+        overflow:visible;
+        max-height:none;
+    }
+
+}
+
+
+/*======================================================================
+    ACCESSIBILITY
+======================================================================*/
+
+:focus-visible{
+
+    outline:3px solid #3B82F6;
+    outline-offset:3px;
+
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+
+    outline:3px solid #3B82F6;
+}
+
+
+/*======================================================================
+    REDUCED MOTION
+======================================================================*/
+
+@media (prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+
+    }
+
+}
+
+
+/*======================================================================
+    FINAL DARK MODE
+======================================================================*/
+
+body.dark-mode{
+
+    color-scheme:dark;
+
+}
+
+body.dark-mode .ib-card,
+body.dark-mode .ib-loader-box,
+body.dark-mode .ib-success-modal,
+body.dark-mode .ib-toast,
+body.dark-mode .ib-invoice-preview{
+
+    background:var(--card-color);
+    border-color:var(--border-color);
+
+}
+
+body.dark-mode .ib-card h1,
+body.dark-mode .ib-card h2,
+body.dark-mode .ib-card h3,
+body.dark-mode .ib-card h4{
+
+    color:var(--heading-color);
+
+}
+
+body.dark-mode .ib-card p{
+
+    color:#CBD5E1;
+
+}
+
+body.dark-mode .ib-product-table td,
+body.dark-mode .ib-cart-table td,
+body.dark-mode .ib-sales-table td,
+body.dark-mode .ib-invoice-table td{
+
+    border-color:#475569;
+
+}
+
+
+/*======================================================================
+    PERFORMANCE
+======================================================================*/
+
+.ib-card,
+.ib-product-table tbody tr,
+.ib-cart-table tbody tr,
+.ib-sales-table tbody tr,
+.ib-toast,
+.ib-success-modal{
+
+    will-change:transform;
+
+}
+
+
+/*======================================================================
+    SELECTION
+======================================================================*/
+
+::selection{
+
+    background:#3B82F6;
+    color:#FFFFFF;
+
+}
+
+
+/*======================================================================
+    IMAGE SAFETY
+======================================================================*/
+
+img{
+
+    max-width:100%;
+    height:auto;
+    display:block;
+
+}
+
+
+/*======================================================================
+    BUTTON NORMALIZATION
+======================================================================*/
+
+button{
+
+    font:inherit;
+
+}
+
+
+/*======================================================================
+    INPUT NORMALIZATION
+======================================================================*/
+
+input,
+select,
+textarea{
+
+    font:inherit;
+
+}
+
+
+/*======================================================================
+    END OF BILLING CSS
+======================================================================*/

@@ -219,7 +219,7 @@ while($row = $result->fetch(PDO::FETCH_ASSOC))
 
         <nav class="ib-sidebar-menu">
 
-            <a href="#" class="active">
+            <a href="../dashboard/dashboard.php"  class="active">
 
                 <span class="material-icons">
                     dashboard
@@ -229,17 +229,17 @@ while($row = $result->fetch(PDO::FETCH_ASSOC))
 
             </a>
 
-            <a href="#">
+            <a href="../inventory/index.php">
 
-                <span class="material-icons">
-                    inventory_2
-                </span>
+    <span class="material-icons">
+        inventory_2
+    </span>
 
-                <span>Products</span>
+    <span>Products</span>
 
-            </a>
+</a>
 
-            <a href="#">
+            <a href="../categories/index.php">
 
                 <span class="material-icons">
                     category
@@ -249,7 +249,7 @@ while($row = $result->fetch(PDO::FETCH_ASSOC))
 
             </a>
 
-            <a href="#">
+            <a href="../billing/index.php">
 
                 <span class="material-icons">
                     receipt_long
@@ -259,7 +259,7 @@ while($row = $result->fetch(PDO::FETCH_ASSOC))
 
             </a>
 
-            <a href="#">
+            <a href="../customers/index.php">
 
                 <span class="material-icons">
                     groups
@@ -269,7 +269,7 @@ while($row = $result->fetch(PDO::FETCH_ASSOC))
 
             </a>
 
-            <a href="#">
+            <a href="../employees/index.php">
 
                 <span class="material-icons">
                     badge
@@ -279,27 +279,27 @@ while($row = $result->fetch(PDO::FETCH_ASSOC))
 
             </a>
 
-            <a href="#">
+            <a href="../attendance/index.php">
 
                 <span class="material-icons">
-                    event_available
+                    fact_check
                 </span>
 
                 <span>Attendance</span>
 
             </a>
 
-            <a href="#">
+            <a href="../reports/index.php">
 
                 <span class="material-icons">
-                    analytics
+                    bar_chart
                 </span>
 
                 <span>Reports</span>
 
             </a>
 
-            <a href="#">
+            <a href="../settings/index.php">
 
                 <span class="material-icons">
                     settings
