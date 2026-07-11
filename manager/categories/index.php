@@ -201,22 +201,6 @@ Billing
 
 </a>
 
-<a href="../customers/index.php">
-
-<span class="material-icons">
-
-groups
-
-</span>
-
-<span>
-
-Customers
-
-</span>
-
-</a>
-
 <a href="../employees/index.php">
 
 <span class="material-icons">

@@ -1,1 +1,645 @@
-/* Attendance CSS */
+/* ============================================================
+   InBill - Attendance Management Styles
+============================================================ */
+
+:root {
+    --attendance-primary: #4f46e5;
+    --attendance-secondary: #10b981;
+    --attendance-warning: #f59e0b;
+    --attendance-danger: #ef4444;
+}
+
+/* Status Badge Styling */
+.ib-status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.ib-status-badge.present {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid #10b981;
+}
+
+.ib-status-badge.absent {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid #ef4444;
+}
+
+.ib-status-badge.leave {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid #f59e0b;
+}
+
+.ib-status-badge.half\ day {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+    border: 1px solid #3b82f6;
+}
+
+/* Modal Styling */
+.ib-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.ib-modal.active {
+    display: flex;
+}
+
+.ib-modal-content {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+}
+
+.dark-mode .ib-modal-content {
+    background: var(--ib-dark-card);
+}
+
+.ib-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid var(--ib-border);
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+.dark-mode .ib-modal-header {
+    background: var(--ib-dark-card);
+}
+
+.ib-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ib-modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--ib-text);
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.ib-modal-close:hover {
+    background-color: var(--ib-bg-light);
+    color: var(--ib-danger);
+}
+
+/* Form Styling */
+.ib-form-group {
+    margin-bottom: 20px;
+}
+
+.ib-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--ib-text);
+    font-size: 14px;
+}
+
+.ib-form-group input,
+.ib-form-group select,
+.ib-form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--ib-border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ib-text);
+    background-color: white;
+    transition: all 0.3s ease;
+}
+
+.dark-mode .ib-form-group input,
+.dark-mode .ib-form-group select,
+.dark-mode .ib-form-group textarea {
+    background-color: var(--ib-dark-input);
+    color: var(--ib-text);
+}
+
+.ib-form-group input:focus,
+.ib-form-group select:focus,
+.ib-form-group textarea:focus {
+    outline: none;
+    border-color: var(--attendance-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.required {
+    color: var(--ib-danger);
+    font-weight: bold;
+}
+
+.ib-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .ib-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modal Actions */
+.ib-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 24px;
+    border-top: 1px solid var(--ib-border);
+    background: white;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+.dark-mode .ib-modal-actions {
+    background: var(--ib-dark-card);
+}
+
+/* Buttons */
+.ib-primary-btn,
+.ib-secondary-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ib-primary-btn {
+    background-color: var(--attendance-primary);
+    color: white;
+}
+
+.ib-primary-btn:hover {
+    background-color: #4f46dd;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.ib-secondary-btn {
+    background-color: var(--ib-bg-light);
+    color: var(--ib-text);
+    border: 1px solid var(--ib-border);
+}
+
+.ib-secondary-btn:hover {
+    background-color: var(--ib-border);
+    border-color: var(--ib-text);
+}
+
+/* Action Buttons in Table */
+.ib-action-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ib-icon-btn {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    color: var(--ib-text);
+}
+
+.ib-icon-btn:hover {
+    background-color: var(--ib-bg-light);
+}
+
+.ib-icon-btn.delete-attendance:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--ib-danger);
+}
+
+.ib-icon-btn.edit-attendance:hover {
+    background-color: rgba(79, 70, 229, 0.1);
+    color: var(--attendance-primary);
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ib-toast {
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    color: white;
+    min-width: 300px;
+    animation: slideInRight 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ib-toast.success {
+    background-color: #10b981;
+}
+
+.ib-toast.error {
+    background-color: #ef4444;
+}
+
+.ib-toast.warning {
+    background-color: #f59e0b;
+}
+
+.ib-toast.info {
+    background-color: #3b82f6;
+}
+
+/* Filter Bar */
+.ib-filter-bar {
+    margin-bottom: 24px;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 1200px) {
+    .filter-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ib-search-box {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: 1px solid var(--ib-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    gap: 10px;
+}
+
+.dark-mode .ib-search-box {
+    background-color: var(--ib-dark-input);
+}
+
+.ib-search-box input {
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ib-search-box input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Stats Grid */
+.ib-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.ib-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid var(--ib-border);
+    transition: all 0.3s ease;
+}
+
+.dark-mode .ib-stat-card {
+    background: var(--ib-dark-card);
+}
+
+.ib-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.ib-stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.ib-stat-icon.blue {
+    background-color: rgba(79, 70, 229, 0.2);
+    color: #4f46e5;
+}
+
+.ib-stat-icon.green {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.ib-stat-icon.red {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.ib-stat-icon.amber {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.ib-stat-card h3 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ib-text);
+}
+
+.ib-stat-card p {
+    margin: 4px 0 8px 0;
+    color: var(--ib-text);
+    font-size: 14px;
+}
+
+.ib-trend {
+    display: block;
+    font-size: 12px;
+    color: var(--ib-muted);
+}
+
+/* Table Styling */
+.ib-table-responsive {
+    overflow-x: auto;
+}
+
+.ib-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.ib-data-table thead {
+    background-color: var(--ib-bg-light);
+    border-bottom: 2px solid var(--ib-border);
+}
+
+.dark-mode .ib-data-table thead {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.ib-data-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ib-text);
+}
+
+.ib-data-table tbody tr {
+    border-bottom: 1px solid var(--ib-border);
+    transition: all 0.3s ease;
+}
+
+.ib-data-table tbody tr:hover {
+    background-color: var(--ib-bg-light);
+}
+
+.dark-mode .ib-data-table tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.ib-data-table td {
+    padding: 16px;
+    color: var(--ib-text);
+}
+
+.muted {
+    color: var(--ib-muted);
+    font-size: 12px;
+}
+
+/* Pagination */
+.pagination-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.pagination-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.pagination-left,
+.pagination-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.pagination-center {
+    display: flex;
+    gap: 4px;
+}
+
+.page-btn {
+    padding: 8px 12px;
+    border: 1px solid var(--ib-border);
+    background-color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    color: var(--ib-text);
+}
+
+.dark-mode .page-btn {
+    background-color: var(--ib-dark-input);
+}
+
+.page-btn:hover {
+    background-color: var(--attendance-primary);
+    color: white;
+    border-color: var(--attendance-primary);
+}
+
+/* Empty State */
+.ib-empty-state {
+    text-align: center;
+    padding: 60px 40px;
+}
+
+.ib-empty-state i {
+    color: var(--ib-muted);
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.ib-empty-state h3 {
+    margin: 16px 0 8px 0;
+    color: var(--ib-text);
+    font-size: 18px;
+}
+
+.ib-empty-state p {
+    color: var(--ib-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Glass morphism effect */
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.dark-mode .glass {
+    background: rgba(30, 30, 30, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .ib-modal-content {
+        width: 95%;
+        max-width: none;
+    }
+
+    .ib-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .ib-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ib-action-group {
+        justify-content: center;
+    }
+
+    .toast-container {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+    }
+
+    .ib-toast {
+        min-width: auto;
+    }
+}

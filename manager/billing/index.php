@@ -50,16 +50,8 @@ WHERE stock<=minimum_stock
 ")->fetchColumn();
 
 /* ==========================================================
-   CUSTOMER INFORMATION
+   BILLING CONTEXT
 ========================================================== */
-
-/*
-|--------------------------------------------------------------------------
-| Customer Module Removed
-|--------------------------------------------------------------------------
-| InBill does not maintain customer records.
-| Every bill is generated for a Walk-in Customer.
-*/
 
 $customerName = "Walk-in Customer";
 
@@ -237,22 +229,6 @@ receipt_long
 <span>
 
 Billing
-
-</span>
-
-</a>
-
-<a href="../customers/index.php">
-
-<span class="material-icons">
-
-groups
-
-</span>
-
-<span>
-
-Customers
 
 </span>
 
@@ -624,7 +600,7 @@ Low Stock Items
 
 <div class="ib-billing-left">
 
-<!-- Customer Information -->
+<!-- Billing Summary -->
 
 <div class="ib-card">
 
@@ -632,7 +608,7 @@ Low Stock Items
 
 <h2>
 
-Customer Information
+Billing Details
 
 </h2>
 
@@ -644,15 +620,13 @@ Customer Information
 
 <label>
 
-Customer
+Customer Type
 
 </label>
 
 <input
 
 type="text"
-
-id="customerName"
 
 value="Walk-in Customer"
 
@@ -1632,6 +1606,8 @@ const todayDate =
 "<?= date('Y-m-d') ?>";
 
 </script>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
 
 <script src="billing.js"></script>
 

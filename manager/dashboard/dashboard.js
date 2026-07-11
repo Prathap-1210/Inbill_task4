@@ -452,8 +452,6 @@ const quickActionRoutes = {
 
     "Create Bill":"../../manager/billing/billing.html",
 
-    "Add Customer":"../../manager/customers/customers.html",
-
     "View Reports":"../../manager/reports/reports.html"
 
 };

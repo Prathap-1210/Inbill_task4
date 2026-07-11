@@ -1,1794 +1,466 @@
-"use strict";
+﻿"use strict";
 
 /* ==========================================================
-   INBILL BILLING MANAGEMENT
-   billing.js
+   InBill - Billing frontend
+   Handles cart actions, invoice preview, payments, and modal buttons
 ========================================================== */
 
-/* ==========================================================
-   DOM CACHE
-========================================================== */
-
-const UI={
-
-
-    barcodeSearch:
-        document.getElementById("barcodeSearch"),
-
-    productSearch:
-        document.getElementById("productSearch"),
-
-    billingCart:
-        document.getElementById("billingCart"),
-
-    subtotalAmount:
-        document.getElementById("subtotalAmount"),
-
-    gstAmount:
-        document.getElementById("gstAmount"),
-
-    grandTotal:
-        document.getElementById("grandTotal"),
-
-    discount:
-        document.getElementById("discount"),
-
-    paymentMethod:
-        document.getElementById("paymentMethod"),
-
-    amountReceived:
-        document.getElementById("amountReceived"),
-
-    balanceAmount:
-        document.getElementById("balanceAmount"),
-
-    billNotes:
-        document.getElementById("billNotes"),
-
-    completeSale:
-        document.getElementById("completeSale"),
-
-    clearBill:
-        document.getElementById("clearBill"),
-
-    holdBill:
-        document.getElementById("holdBill"),
-
-    previewInvoice:
-        document.getElementById("previewInvoice"),
-
-    invoicePreviewModal:
-        document.getElementById("invoicePreviewModal"),
-
-    invoicePreviewContent:
-        document.getElementById("invoicePreviewContent"),
-
-    printInvoice:
-        document.getElementById("printInvoice"),
-
-    closeInvoice:
-        document.getElementById("closeInvoice"),
-
-    paymentSuccessModal:
-        document.getElementById("paymentSuccessModal"),
-
-    newInvoiceBtn:
-        document.getElementById("newInvoiceBtn"),
-
-    successPrintBtn:
-        document.getElementById("successPrintBtn"),
-
-    loadingOverlay:
-        document.getElementById("loadingOverlay"),
-
-    toastContainer:
-        document.getElementById("toastContainer"),
-
-    floatingCheckoutButton:
-        document.getElementById("floatingCheckoutButton"),
-
-    floatingScannerButton:
-        document.getElementById("floatingScannerButton"),
-
-    refreshBilling:
-        document.getElementById("refreshBilling"),
-
-    newBillBtn:
-        document.getElementById("newBillBtn"),
-
-    themeButton:
-        document.getElementById("themeBtn"),
-
-    notificationButton:
-        document.getElementById("notificationBtn")
-
+const UI = {
+    barcodeSearch: document.getElementById('barcodeSearch'),
+    productSearch: document.getElementById('productSearch'),
+    billingCart: document.getElementById('billingCart'),
+    subtotalAmount: document.getElementById('subtotalAmount'),
+    gstAmount: document.getElementById('gstAmount'),
+    grandTotal: document.getElementById('grandTotal'),
+    discount: document.getElementById('discount'),
+    paymentMethod: document.getElementById('paymentMethod'),
+    amountReceived: document.getElementById('amountReceived'),
+    balanceAmount: document.getElementById('balanceAmount'),
+    billNotes: document.getElementById('billNotes'),
+    completeSale: document.getElementById('completeSale'),
+    clearBill: document.getElementById('clearBill'),
+    holdBill: document.getElementById('holdBill'),
+    previewInvoice: document.getElementById('previewInvoice'),
+    downloadInvoice: document.getElementById('downloadInvoice'),
+    invoicePreviewModal: document.getElementById('invoicePreviewModal'),
+    invoicePreviewContent: document.getElementById('invoicePreviewContent'),
+    printInvoice: document.getElementById('printInvoice'),
+    closeInvoice: document.getElementById('closeInvoice'),
+    closeInvoicePreview: document.getElementById('closeInvoicePreview'),
+    paymentSuccessModal: document.getElementById('paymentSuccessModal'),
+    newInvoiceBtn: document.getElementById('newInvoiceBtn'),
+    successPrintBtn: document.getElementById('successPrintBtn'),
+    loadingOverlay: document.getElementById('loadingOverlay'),
+    toastContainer: document.getElementById('toastContainer'),
+    floatingCheckoutButton: document.getElementById('floatingCheckoutButton'),
+    floatingScannerButton: document.getElementById('floatingScannerButton'),
+    barcodeScannerModal: document.getElementById('barcodeScannerModal'),
+    closeBarcodeScanner: document.getElementById('closeBarcodeScanner'),
+    refreshBilling: document.getElementById('refreshBilling'),
+    newBillBtn: document.getElementById('newBillBtn'),
+    refreshTransactions: document.getElementById('refreshTransactions'),
+    themeButton: document.getElementById('themeBtn'),
+    notificationButton: document.getElementById('notificationBtn')
 };
 
-/* ==========================================================
-   BILLING MODULE
-========================================================== */
+const Billing = {
+    cart: [],
+    gstPercentage: 18,
+    lastInvoice: null,
+    lastInvoiceHtml: '',
 
-const Billing={
-
-    cart:[],
-
-    gstPercentage:18,
-
-    discountAmount:0,
-
-    subtotal:0,
-
-    grandTotal:0,
-
-    init(){
-
+    init() {
         this.bindButtons();
-
-        this.initializeTheme();
-
-        this.initializeNotification();
-
-        this.initializeBarcode();
-
-        this.initializeSearch();
-
-        this.initializePayment();
-
-        this.initializeKeyboard();
-
-        this.initializeOutsideClick();
-
+        this.bindProductButtons();
+        this.bindInputs();
+        this.loadRecentBills();
         this.renderCart();
-
-        console.log("Billing Module Initialized");
-
+        this.setThemeState();
     },
 
-/* ==========================================================
-   BUTTON EVENTS
-========================================================== */
-
-    bindButtons(){
-
-        if(UI.clearBill){
-
-            UI.clearBill.addEventListener("click",()=>{
-
-                this.clearCart();
-
-            });
-
-        }
-
-        if(UI.completeSale){
-
-            UI.completeSale.addEventListener("click",()=>{
-
-                this.completeSale();
-
-            });
-
-        }
-
-        if(UI.previewInvoice){
-
-            UI.previewInvoice.addEventListener("click",()=>{
-
-                this.previewInvoice();
-
-            });
-
-        }
-
-        if(UI.newBillBtn){
-
-            UI.newBillBtn.addEventListener("click",()=>{
-
-                this.clearCart();
-
-            });
-
-        }
-
-        if(UI.refreshBilling){
-
-            UI.refreshBilling.addEventListener("click",()=>{
-
-                location.reload();
-
-            });
-
-        }
-
-        if(UI.floatingCheckoutButton){
-
-            UI.floatingCheckoutButton.addEventListener("click",()=>{
-
-                this.completeSale();
-
-            });
-
-        }
-
-    },
-
-/* ==========================================================
-   LOADER
-========================================================== */
-
-    showLoader(){
-
-        UI.loadingOverlay.classList.add("active");
-
-    },
-
-    hideLoader(){
-
-        UI.loadingOverlay.classList.remove("active");
-
-    },
-
-/* ==========================================================
-   TOAST
-========================================================== */
-
-    toast(message,type="success"){
-
-        const toast=document.createElement("div");
-
-        toast.className="ib-toast";
-
-        let color="#22C55E";
-
-        let icon="check_circle";
-
-        switch(type){
-
-            case "error":
-
-                color="#EF4444";
-                icon="error";
-                break;
-
-            case "warning":
-
-                color="#F59E0B";
-                icon="warning";
-                break;
-
-            case "info":
-
-                color="#0EA5E9";
-                icon="info";
-                break;
-
-        }
-
-        toast.style.borderLeft="6px solid "+color;
-
-        toast.innerHTML=`
-
-        <div style="display:flex;align-items:center;gap:12px;">
-
-            <span class="material-icons">
-
-                ${icon}
-
-            </span>
-
-            <span>
-
-                ${message}
-
-            </span>
-
-        </div>
-
-        `;
-
-        UI.toastContainer.appendChild(toast);
-
-        setTimeout(()=>{
-
-            toast.remove();
-
-        },3500);
-
-    },
-
-/* ==========================================================
-   THEME
-========================================================== */
-
-    initializeTheme(){
-
-        if(!UI.themeButton){
-
-            return;
-
-        }
-
-        const savedTheme=localStorage.getItem("inbill-theme");
-
-        if(savedTheme==="dark"){
-
-            document.body.classList.add("dark-mode");
-
-            this.updateThemeIcon(true);
-
-        }else{
-
-            this.updateThemeIcon(false);
-
-        }
-
-        UI.themeButton.addEventListener("click",()=>{
-
-            document.body.classList.toggle("dark-mode");
-
-            const dark=document.body.classList.contains("dark-mode");
-
-            localStorage.setItem(
-
-                "inbill-theme",
-
-                dark ? "dark" : "light"
-
-            );
-
-            this.updateThemeIcon(dark);
-
+    bindButtons() {
+        if (UI.clearBill) UI.clearBill.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.clearCart();
         });
-
-    },
-
-    updateThemeIcon(isDark){
-
-        if(!UI.themeButton){
-
-            return;
-
-        }
-
-        UI.themeButton.textContent=
-
-            isDark
-
-            ? "light_mode"
-
-            : "dark_mode";
-
-    },
-
-/* ==========================================================
-   NOTIFICATION
-========================================================== */
-
-    initializeNotification(){
-
-        if(!UI.notificationButton){
-
-            return;
-
-        }
-
-        UI.notificationButton.addEventListener("click",()=>{
-
-            this.toast(
-
-                "No new notifications",
-
-                "info"
-
-            );
-
+        if (UI.completeSale) UI.completeSale.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.completeSale();
         });
-
+        if (UI.previewInvoice) UI.previewInvoice.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.previewInvoice();
+        });
+        if (UI.newBillBtn) UI.newBillBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.resetBill();
+        });
+        if (UI.refreshBilling) UI.refreshBilling.addEventListener('click', (event) => {
+            event.preventDefault();
+            location.reload();
+        });
+        if (UI.refreshTransactions) UI.refreshTransactions.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.loadRecentBills(true);
+        });
+        if (UI.floatingCheckoutButton) UI.floatingCheckoutButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.completeSale();
+        });
+        if (UI.floatingScannerButton) UI.floatingScannerButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.openModal(UI.barcodeScannerModal);
+        });
+        if (UI.closeBarcodeScanner) UI.closeBarcodeScanner.addEventListener('click', () => this.closeModal(UI.barcodeScannerModal));
+        if (UI.holdBill) UI.holdBill.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.holdCurrentBill();
+        });
+        if (UI.downloadInvoice) UI.downloadInvoice.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.downloadInvoice();
+        });
+        if (UI.printInvoice) UI.printInvoice.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.printInvoice();
+        });
+        if (UI.closeInvoice) UI.closeInvoice.addEventListener('click', () => this.closeModal(UI.invoicePreviewModal));
+        if (UI.closeInvoicePreview) UI.closeInvoicePreview.addEventListener('click', () => this.closeModal(UI.invoicePreviewModal));
+        if (UI.newInvoiceBtn) UI.newInvoiceBtn.addEventListener('click', () => {
+            this.closeModal(UI.paymentSuccessModal);
+            this.resetBill();
+        });
+        if (UI.successPrintBtn) UI.successPrintBtn.addEventListener('click', () => this.printInvoice());
+        if (UI.themeButton) UI.themeButton.addEventListener('click', () => this.toggleTheme());
+        if (UI.notificationButton) UI.notificationButton.addEventListener('click', () => this.toast('No new notifications', 'info'));
     },
 
-    /* ==========================================================
-   BARCODE SEARCH
-========================================================== */
-
-    initializeBarcode(){
-
-        if(!UI.barcodeSearch){
-
-            return;
-
-        }
-
-        UI.barcodeSearch.addEventListener("keydown",(e)=>{
-
-            if(e.key!=="Enter"){
-
+    bindProductButtons() {
+        document.addEventListener('click', (event) => {
+            const add = event.target.closest('.ib-add-product');
+            if (add) {
+                const id = add.dataset.id;
+                const name = add.dataset.name || add.getAttribute('data-name') || add.title || 'Unknown';
+                const price = parseFloat(add.dataset.price) || parseFloat(add.getAttribute('data-price')) || 0;
+                const stock = parseInt(add.dataset.stock) || parseInt(add.getAttribute('data-stock')) || 0;
+                this.addProduct({ id, name, price, stock });
                 return;
-
             }
 
-            e.preventDefault();
+            const inc = event.target.closest('.ib-increase');
+            if (inc) { this.changeQuantity(inc.dataset.id, 1); return; }
 
-            const barcode=UI.barcodeSearch.value.trim();
+            const dec = event.target.closest('.ib-decrease');
+            if (dec) { this.changeQuantity(dec.dataset.id, -1); return; }
 
-            if(barcode===""){
+            const remove = event.target.closest('.ib-remove-item');
+            if (remove) { this.removeItem(remove.dataset.id); return; }
 
-                return;
-
-            }
-
-            this.addProductByBarcode(barcode);
-
-            UI.barcodeSearch.value="";
-
+            const viewBill = event.target.closest('.ib-view-bill');
+            if (viewBill) { this.openStoredInvoice(viewBill.dataset.id); return; }
         });
-
     },
 
-/* ==========================================================
-   PRODUCT SEARCH
-========================================================== */
-
-    initializeSearch(){
-
-        if(!UI.productSearch){
-
-            return;
-
-        }
-
-        UI.productSearch.addEventListener("input",()=>{
-
-            this.filterProducts();
-
-        });
-
+    bindInputs() {
+        if (UI.productSearch) UI.productSearch.addEventListener('input', () => this.filterProducts());
+        if (UI.barcodeSearch) UI.barcodeSearch.addEventListener('input', () => this.filterProducts());
+        if (UI.discount) UI.discount.addEventListener('input', () => this.calculateTotals());
+        if (UI.amountReceived) UI.amountReceived.addEventListener('input', () => this.calculateBalance());
     },
 
-    filterProducts(){
-
-        const keyword=UI.productSearch.value
-            .trim()
-            .toLowerCase();
-
-        const rows=document.querySelectorAll(
-
-            ".ib-product-table tbody tr"
-
-        );
-
-        rows.forEach(row=>{
-
-            const text=row.innerText.toLowerCase();
-
-            row.style.display=
-
-                text.includes(keyword)
-
-                ? ""
-
-                : "none";
-
+    filterProducts() {
+        const query = (UI.productSearch?.value || UI.barcodeSearch?.value || '').trim().toLowerCase();
+        document.querySelectorAll('.ib-product-table tbody tr').forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
         });
-
     },
 
-/* ==========================================================
-   TABLE EVENTS
-========================================================== */
+    addProduct(product) {
+        const id = String(product.id);
+        const price = Number(product.price) || 0;
+        const stock = Number(product.stock) || 0;
 
-    initializeTableEvents(){
-
-        document.addEventListener("click",(e)=>{
-
-            const addButton=e.target.closest(".ib-add-product");
-
-            if(addButton){
-
-                this.addProduct({
-
-                    id:addButton.dataset.id,
-
-                    name:addButton.dataset.name,
-
-                    price:parseFloat(
-
-                        addButton.dataset.price
-
-                    ),
-
-                    stock:parseInt(
-
-                        addButton.dataset.stock
-
-                    )
-
-                });
-
+        const existing = this.cart.find(item => String(item.id) === id);
+        if (existing) {
+            if (existing.quantity >= stock) {
+                this.toast('Maximum stock reached', 'warning');
                 return;
-
             }
-
-            const increase=e.target.closest(".ib-increase");
-
-            if(increase){
-
-                this.changeQuantity(
-
-                    increase.dataset.id,
-
-                    1
-
-                );
-
-                return;
-
-            }
-
-            const decrease=e.target.closest(".ib-decrease");
-
-            if(decrease){
-
-                this.changeQuantity(
-
-                    decrease.dataset.id,
-
-                    -1
-
-                );
-
-                return;
-
-            }
-
-            const remove=e.target.closest(".ib-remove-item");
-
-            if(remove){
-
-                this.removeItem(
-
-                    remove.dataset.id
-
-                );
-
-            }
-
-        });
-
-    },
-
-/* ==========================================================
-   ADD PRODUCT
-========================================================== */
-
-    addProduct(product){
-
-        const existing=this.cart.find(item=>{
-
-            return item.id===product.id;
-
-        });
-
-        if(existing){
-
-            if(existing.quantity>=existing.stock){
-
-                this.toast(
-
-                    "Stock limit reached",
-
-                    "warning"
-
-                );
-
-                return;
-
-            }
-
-            existing.quantity++;
-
-        }
-
-        else{
-
-            this.cart.push({
-
-                id:product.id,
-
-                name:product.name,
-
-                price:product.price,
-
-                stock:product.stock,
-
-                quantity:1
-
-            });
-
+            existing.quantity += 1;
+        } else {
+            this.cart.push({ id, name: product.name || 'Unnamed', price, stock, quantity: 1 });
         }
 
         this.renderCart();
-
+        this.toast('Product added', 'success');
     },
 
-/* ==========================================================
-   BARCODE ADD
-========================================================== */
-
-    addProductByBarcode(barcode){
-
-        const row=document.querySelector(
-
-            '.ib-product-table tr td small'
-
-        );
-
-        const rows=document.querySelectorAll(
-
-            ".ib-product-table tbody tr"
-
-        );
-
-        let found=false;
-
-        rows.forEach(r=>{
-
-            const code=
-
-                r.querySelector("small")
-
-                ?.textContent
-
-                .trim();
-
-            if(code===barcode){
-
-                found=true;
-
-                const button=
-
-                r.querySelector(".ib-add-product");
-
-                button.click();
-
-            }
-
-        });
-
-        if(!found){
-
-            this.toast(
-
-                "Product not found",
-
-                "error"
-
-            );
-
-        }
-
-    },
-
-/* ==========================================================
-   CHANGE QUANTITY
-========================================================== */
-
-    changeQuantity(id,change){
-
-        const item=this.cart.find(
-
-            p=>p.id===id
-
-        );
-
-        if(!item){
-
-            return;
-
-        }
-
-        item.quantity+=change;
-
-        if(item.quantity<1){
-
+    changeQuantity(id, delta) {
+        const item = this.cart.find(current => String(current.id) === String(id));
+        if (!item) return;
+        item.quantity += delta;
+        if (item.quantity < 1) {
             this.removeItem(id);
-
             return;
-
         }
-
-        if(item.quantity>item.stock){
-
-            item.quantity=item.stock;
-
-            this.toast(
-
-                "Maximum stock reached",
-
-                "warning"
-
-            );
-
+        if (item.quantity > item.stock) {
+            item.quantity = item.stock;
+            this.toast('Maximum stock reached', 'warning');
         }
-
         this.renderCart();
-
     },
 
-/* ==========================================================
-   REMOVE PRODUCT
-========================================================== */
-
-    removeItem(id){
-
-        this.cart=this.cart.filter(item=>{
-
-            return item.id!==id;
-
-        });
-
+    removeItem(id) {
+        this.cart = this.cart.filter(item => String(item.id) !== String(id));
         this.renderCart();
-
-        this.toast(
-
-            "Item removed",
-
-            "info"
-
-        );
-
+        this.toast('Item removed', 'info');
     },
 
-/* ==========================================================
-   CLEAR CART
-========================================================== */
-
-    clearCart(){
-
-        if(this.cart.length===0){
-
+    clearCart() {
+        if (this.cart.length === 0) {
+            this.toast('Cart is already empty', 'info');
             return;
-
         }
-
-        if(!confirm(
-
-            "Clear current bill?"
-
-        )){
-
-            return;
-
-        }
-
-        this.cart=[];
-
-        this.renderCart();
-
-        UI.discount.value=0;
-
-        UI.amountReceived.value="";
-
-        UI.balanceAmount.value="₹0.00";
-
-        this.toast(
-
-            "Cart cleared",
-
-            "success"
-
-        );
-
+        if (!confirm('Clear current bill?')) return;
+        this.resetBill();
+        this.toast('Cart cleared', 'success');
     },
 
-/* ==========================================================
-   RENDER CART
-========================================================== */
+    resetBill() {
+        this.cart = [];
+        if (UI.discount) UI.discount.value = '0';
+        if (UI.amountReceived) UI.amountReceived.value = '';
+        if (UI.balanceAmount) UI.balanceAmount.value = '₹0.00';
+        if (UI.billNotes) UI.billNotes.value = '';
+        if (UI.paymentMethod) UI.paymentMethod.value = 'Cash';
+        this.renderCart();
+        this.closeModal(UI.invoicePreviewModal);
+        this.closeModal(UI.paymentSuccessModal);
+    },
 
-    renderCart(){
-
-        if(!UI.billingCart){
-
-            return;
-
-        }
-
-        UI.billingCart.innerHTML="";
-
-        if(this.cart.length===0){
-
-            UI.billingCart.innerHTML=`
-
-            <tr>
-
-                <td colspan="5">
-
-                    <div class="ib-empty-cart">
-
-                        <span class="material-icons">
-
-                            shopping_cart
-
-                        </span>
-
-                        <h3>
-
-                            Cart Empty
-
-                        </h3>
-
-                        <p>
-
-                            Add products to begin billing.
-
-                        </p>
-
-                    </div>
-
-                </td>
-
-            </tr>
-
-            `;
-
+    renderCart() {
+        if (!UI.billingCart) return;
+        UI.billingCart.innerHTML = '';
+        if (this.cart.length === 0) {
+            UI.billingCart.innerHTML = '<tr><td colspan="5"><div class="ib-empty-cart"><span class="material-icons">receipt_long</span><h3>No Items</h3><p>Add products to build a bill.</p></div></td></tr>';
             this.calculateTotals();
-
             return;
-
         }
 
-        this.cart.forEach(item=>{
-
-            UI.billingCart.innerHTML+=`
-
-            <tr>
-
+        this.cart.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${this.escapeHtml(item.name)}</strong><br><small>${item.id}</small></td>
                 <td>
-
-                    ${item.name}
-
-                </td>
-
-                <td>
-
                     <div class="ib-qty-control">
-
-                        <button
-
-                        class="ib-qty-btn ib-decrease"
-
-                        data-id="${item.id}">
-
-                        −
-
-                        </button>
-
-                        <input
-
-                        class="ib-qty-input"
-
-                        readonly
-
-                        value="${item.quantity}">
-
-                        <button
-
-                        class="ib-qty-btn ib-increase"
-
-                        data-id="${item.id}">
-
-                        +
-
-                        </button>
-
+                        <button type="button" class="ib-qty-btn ib-decrease" data-id="${item.id}">-</button>
+                        <input class="ib-qty-input" data-id="${item.id}" value="${item.quantity}" readonly>
+                        <button type="button" class="ib-qty-btn ib-increase" data-id="${item.id}">+</button>
                     </div>
-
                 </td>
-
-                <td>
-
-                    ₹${item.price.toFixed(2)}
-
-                </td>
-
-                <td>
-
-                    ₹${(
-
-                        item.price*
-
-                        item.quantity
-
-                    ).toFixed(2)}
-
-                </td>
-
-                <td>
-
-                    <button
-
-                    class="ib-remove-item"
-
-                    data-id="${item.id}">
-
-                    <span class="material-icons">
-
-                    delete
-
-                    </span>
-
-                    </button>
-
-                </td>
-
-            </tr>
-
+                <td>₹${item.price.toFixed(2)}</td>
+                <td>₹${(item.price * item.quantity).toFixed(2)}</td>
+                <td><button type="button" class="ib-remove-item" data-id="${item.id}"><span class="material-icons">delete</span></button></td>
             `;
-
+            UI.billingCart.appendChild(row);
         });
 
         this.calculateTotals();
-
     },
 
-    /* ==========================================================
-   CALCULATIONS
-========================================================== */
+    calculateTotals() {
+        this.subtotal = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const gst = (this.subtotal * this.gstPercentage) / 100;
+        const discount = parseFloat(UI.discount?.value || 0) || 0;
+        this.grandTotal = Math.max(0, this.subtotal + gst - discount);
 
-    calculateTotals(){
-
-        this.subtotal=0;
-
-        this.cart.forEach(item=>{
-
-            this.subtotal+=
-
-                item.price*
-
-                item.quantity;
-
-        });
-
-        const gst=
-
-            (this.subtotal*this.gstPercentage)/100;
-
-        this.discountAmount=
-
-            parseFloat(
-
-                UI.discount.value
-
-            ) || 0;
-
-        this.grandTotal=
-
-            this.subtotal+
-
-            gst-
-
-            this.discountAmount;
-
-        if(this.grandTotal<0){
-
-            this.grandTotal=0;
-
-        }
-
-        UI.subtotalAmount.textContent=
-
-            "₹"+
-
-            this.subtotal.toFixed(2);
-
-        UI.gstAmount.textContent=
-
-            "₹"+
-
-            gst.toFixed(2);
-
-        UI.grandTotal.textContent=
-
-            "₹"+
-
-            this.grandTotal.toFixed(2);
+        if (UI.subtotalAmount) UI.subtotalAmount.textContent = '₹' + this.subtotal.toFixed(2);
+        if (UI.gstAmount) UI.gstAmount.textContent = '₹' + gst.toFixed(2);
+        if (UI.grandTotal) UI.grandTotal.textContent = '₹' + this.grandTotal.toFixed(2);
 
         this.calculateBalance();
-
     },
 
-/* ==========================================================
-   PAYMENT
-========================================================== */
-
-    initializePayment(){
-
-        if(UI.discount){
-
-            UI.discount.addEventListener(
-
-                "input",
-
-                ()=>{
-
-                    this.calculateTotals();
-
-                }
-
-            );
-
-        }
-
-        if(UI.amountReceived){
-
-            UI.amountReceived.addEventListener(
-
-                "input",
-
-                ()=>{
-
-                    this.calculateBalance();
-
-                }
-
-            );
-
-        }
-
-        if(UI.paymentMethod){
-
-            UI.paymentMethod.addEventListener(
-
-                "change",
-
-                ()=>{
-
-                    this.toast(
-
-                        "Payment : "+
-
-                        UI.paymentMethod.value,
-
-                        "info"
-
-                    );
-
-                }
-
-            );
-
-        }
-
+    calculateBalance() {
+        const received = parseFloat(UI.amountReceived?.value || 0) || 0;
+        const balance = received - (this.grandTotal || 0);
+        if (UI.balanceAmount) UI.balanceAmount.value = '₹' + balance.toFixed(2);
     },
 
-    calculateBalance(){
-
-        const received=
-
-            parseFloat(
-
-                UI.amountReceived.value
-
-            ) || 0;
-
-        const balance=
-
-            received-
-
-            this.grandTotal;
-
-        UI.balanceAmount.value=
-
-            "₹"+
-
-            balance.toFixed(2);
-
-    },
-
-/* ==========================================================
-   PREVIEW INVOICE
-========================================================== */
-
-    previewInvoice(){
-
-        if(this.cart.length===0){
-
-            this.toast(
-
-                "Cart is empty",
-
-                "warning"
-
-            );
-
+    previewInvoice() {
+        if (!UI.invoicePreviewContent) return;
+        if (this.cart.length === 0 && !this.lastInvoice) {
+            this.toast('Cart is empty', 'info');
             return;
-
         }
+        const invoiceMarkup = this.buildInvoiceMarkup(this.lastInvoice || this.createInvoiceDraft());
+        this.lastInvoiceHtml = invoiceMarkup;
+        UI.invoicePreviewContent.innerHTML = invoiceMarkup;
+        this.openModal(UI.invoicePreviewModal);
+    },
 
-        let html=`
+    createInvoiceDraft() {
+        return {
+            id: `INV-${Date.now().toString().slice(-6)}`,
+            createdAt: new Date().toISOString(),
+            paymentMethod: UI.paymentMethod?.value || 'Cash',
+            amountReceived: parseFloat(UI.amountReceived?.value || 0) || 0,
+            notes: UI.billNotes?.value || '',
+            cart: this.cart,
+            subtotal: this.subtotal || 0,
+            gst: (this.subtotal || 0) * (this.gstPercentage / 100),
+            discount: parseFloat(UI.discount?.value || 0) || 0,
+            grandTotal: this.grandTotal || 0
+        };
+    },
 
-        <div class="ib-invoice-header">
+    buildInvoiceMarkup(invoice) {
+        const items = invoice?.cart || [];
+        const subtotal = invoice?.subtotal ?? this.subtotal ?? 0;
+        const gst = invoice?.gst ?? ((subtotal * this.gstPercentage) / 100);
+        const discount = invoice?.discount ?? (parseFloat(UI.discount?.value || 0) || 0);
+        const grandTotal = invoice?.grandTotal ?? this.grandTotal ?? 0;
 
-            <div class="ib-company-details">
-
-                <h2>
-
-                    InBill
-
-                </h2>
-
-                <p>
-
-                    Smart Billing System
-
-                </p>
-
-            </div>
-
-            <div class="ib-invoice-info">
-
-                <h3>
-
-                    Invoice
-
-                </h3>
-
-                <p>
-
-                    ${invoiceNumber}
-
-                </p>
-
-                <p>
-
-                    ${todayDate}
-
-                </p>
-
-            </div>
-
-        </div>
-
-        `;
-
-        html+=`
-
-        <table class="ib-invoice-table">
-
-        <thead>
-
-        <tr>
-
-        <th>Product</th>
-
-        <th>Qty</th>
-
-        <th>Price</th>
-
-        <th>Total</th>
-
-        </tr>
-
-        </thead>
-
-        <tbody>
-
-        `;
-
-        this.cart.forEach(item=>{
-
-            html+=`
-
-            <tr>
-
-            <td>
-
-            ${item.name}
-
-            </td>
-
-            <td>
-
-            ${item.quantity}
-
-            </td>
-
-            <td>
-
-            ₹${item.price.toFixed(2)}
-
-            </td>
-
-            <td>
-
-            ₹${(
-
-                item.quantity*
-
-                item.price
-
-            ).toFixed(2)}
-
-            </td>
-
-            </tr>
-
-            `;
-
+        let html = '<div class="ib-invoice-header"><div class="ib-company-details"><h2>InBill</h2><p>Invoice</p></div><div class="ib-invoice-info"><h3>Receipt</h3><p>Generated on ' + new Date().toLocaleString() + '</p></div></div>';
+        html += '<div class="ib-invoice-number">Invoice #' + (invoice?.id || 'Draft') + '</div>';
+        html += '<table class="ib-invoice-table"><thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>';
+        items.forEach(item => {
+            html += `<tr><td>${this.escapeHtml(item.name)}</td><td>${item.quantity}</td><td>₹${item.price.toFixed(2)}</td><td>₹${(item.price * item.quantity).toFixed(2)}</td></tr>`;
         });
-
-        html+=`
-
-        </tbody>
-
-        </table>
-
-        `;
-
-        html+=`
-
-        <div class="ib-invoice-total">
-
-            <div class="ib-summary-row">
-
-                <span>
-
-                    Subtotal
-
-                </span>
-
-                <strong>
-
-                    ₹${this.subtotal.toFixed(2)}
-
-                </strong>
-
-            </div>
-
-            <div class="ib-summary-row">
-
-                <span>
-
-                    GST
-
-                </span>
-
-                <strong>
-
-                    ₹${(
-
-                        this.subtotal*
-
-                        this.gstPercentage/
-
-                        100
-
-                    ).toFixed(2)}
-
-                </strong>
-
-            </div>
-
-            <div class="ib-summary-row">
-
-                <span>
-
-                    Discount
-
-                </span>
-
-                <strong>
-
-                    ₹${this.discountAmount.toFixed(2)}
-
-                </strong>
-
-            </div>
-
-            <div class="ib-summary-row ib-grand-total">
-
-                <span>
-
-                    Grand Total
-
-                </span>
-
-                <strong>
-
-                    ₹${this.grandTotal.toFixed(2)}
-
-                </strong>
-
-            </div>
-
-        </div>
-
-        `;
-
-        UI.invoicePreviewContent.innerHTML=
-
-            html;
-
-        UI.invoicePreviewModal.classList.add(
-
-            "active"
-
-        );
-
+        html += '</tbody></table><div class="ib-invoice-total"><div class="ib-summary-row"><span>Subtotal</span><strong>₹' + subtotal.toFixed(2) + '</strong></div><div class="ib-summary-row"><span>GST (' + this.gstPercentage + '%)</span><strong>₹' + gst.toFixed(2) + '</strong></div><div class="ib-summary-row"><span>Discount</span><strong>₹' + discount.toFixed(2) + '</strong></div><div class="ib-invoice-grand-total"><h3>Grand Total</h3><strong>₹' + grandTotal.toFixed(2) + '</strong></div></div>';
+        return html;
     },
 
-/* ==========================================================
-   PRINT
-========================================================== */
-
-    printInvoice(){
-
-        window.print();
-
-    },
-
-    /* ==========================================================
-   COMPLETE SALE
-========================================================== */
-
-    async completeSale(){
-
-        if(this.cart.length===0){
-
-            this.toast(
-
-                "Please add at least one product.",
-
-                "warning"
-
-            );
-
+    printInvoice() {
+        const markup = this.lastInvoiceHtml || this.buildInvoiceMarkup(this.lastInvoice || this.createInvoiceDraft());
+        const printWindow = window.open('', '_blank', 'width=900,height=700');
+        if (!printWindow) {
+            this.toast('Popup blocked', 'warning');
             return;
-
         }
+        printWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Invoice</title><style>body{font-family:Arial,sans-serif;padding:24px;}table{width:100%;border-collapse:collapse;margin-top:16px;}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;}strong{font-weight:700;}</style></head><body>${markup}</body></html>`);
+        printWindow.document.close();
+        setTimeout(() => printWindow.print(), 400);
+    },
 
-        const amountReceived=
-
-            parseFloat(
-
-                UI.amountReceived.value
-
-            ) || 0;
-
-        if(amountReceived<this.grandTotal){
-
-            this.toast(
-
-                "Insufficient payment.",
-
-                "error"
-
-            );
-
+    holdCurrentBill() {
+        if (this.cart.length === 0) {
+            this.toast('No items to hold', 'info');
             return;
-
         }
-
-        this.showLoader();
-
-
-        try{
-
-            const response=await fetch(
-
-                "../../backend/billing/create_bill.php",
-
-                {
-
-                    method:"POST",
-
-                    headers:{
-
-                        "Content-Type":
-
-                        "application/json"
-
-                    },
-
-                    body:JSON.stringify(payload)
-
-                }
-
-            );
-
-            const result=
-
-                await response.json();
-
-            this.hideLoader();
-
-            if(result.success){
-
-                this.toast(
-
-                    result.message,
-
-                    "success"
-
-                );
-
-                UI.paymentSuccessModal
-
-                .classList.add("active");
-
-                this.loadRecentBills();
-
-            }else{
-
-                this.toast(
-
-                    result.message,
-
-                    "error"
-
-                );
-
-            }
-
-        }
-
-        catch(error){
-
-            console.error(error);
-
-            this.hideLoader();
-
-            this.toast(
-
-                "Unable to complete billing.",
-
-                "error"
-
-            );
-
-        }
-
+        const heldBills = JSON.parse(localStorage.getItem('inbill-held') || '[]');
+        heldBills.push({
+            id: Date.now(),
+            cart: this.cart,
+            subtotal: this.subtotal,
+            grandTotal: this.grandTotal,
+            timestamp: new Date().toISOString()
+        });
+        localStorage.setItem('inbill-held', JSON.stringify(heldBills));
+        this.resetBill();
+        this.toast('Bill held', 'success');
     },
 
-/* ==========================================================
-   RECENT BILLS
-========================================================== */
-
-    async loadRecentBills(){
-
-        const table=document.getElementById(
-
-            "recentBillsTable"
-
-        );
-
-        if(!table){
-
+    downloadInvoice() {
+        this.previewInvoice();
+        const downloadWindow = window.open('', '_blank', 'width=900,height=700');
+        if (!downloadWindow) {
+            this.toast('Popup blocked', 'warning');
             return;
-
         }
-
-        try{
-
-            const response=await fetch(
-
-                "../../backend/billing/recent_bills.php"
-
-            );
-
-            const result=
-
-                await response.json();
-
-            if(!result.success){
-
-                return;
-
-            }
-
-            table.innerHTML="";
-
-            result.data.forEach(bill=>{
-
-                table.innerHTML+=`
-
-                <tr>
-
-                    <td>
-
-                        ${bill.invoice_number}
-
-                    </td>
-
-                    <td>
-
-                        ${bill.customer_name}
-
-                    </td>
-
-                    <td>
-
-                        ${bill.total_items}
-
-                    </td>
-
-                    <td>
-
-                        ₹${Number(
-
-                            bill.total_amount
-
-                        ).toFixed(2)}
-
-                    </td>
-
-                    <td>
-
-                        ${bill.payment_method}
-
-                    </td>
-
-                    <td>
-
-                        <span class="ib-status success">
-
-                            Paid
-
-                        </span>
-
-                    </td>
-
-                    <td>
-
-                        <button
-
-                        class="ib-table-btn ib-view-bill"
-
-                        data-id="${bill.bill_id}">
-
-                            <span class="material-icons">
-
-                                visibility
-
-                            </span>
-
-                        </button>
-
-                    </td>
-
-                </tr>
-
-                `;
-
-            });
-
-        }
-
-        catch(error){
-
-            console.error(error);
-
-        }
-
+        const html = this.lastInvoiceHtml || this.buildInvoiceMarkup(this.lastInvoice || this.createInvoiceDraft());
+        downloadWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Invoice</title></head><body>${html}</body></html>`);
+        downloadWindow.document.close();
+        setTimeout(() => downloadWindow.print(), 600);
     },
 
-/* ==========================================================
-   KEYBOARD SHORTCUTS
-========================================================== */
+    completeSale() {
+        if (this.cart.length === 0) {
+            this.toast('No items to sell', 'info');
+            return;
+        }
 
-    initializeKeyboard(){
-
-        document.addEventListener(
-
-            "keydown",
-
-            (e)=>{
-
-                if(e.key==="Escape"){
-
-                    UI.invoicePreviewModal
-
-                    ?.classList.remove("active");
-
-                    UI.paymentSuccessModal
-
-                    ?.classList.remove("active");
-
-                }
-
-                if(e.key==="F2"){
-
-                    e.preventDefault();
-
-                    this.clearCart();
-
-                }
-
-                if(e.key==="F4"){
-
-                    e.preventDefault();
-
-                    this.completeSale();
-
-                }
-
-                if(e.ctrlKey && e.key==="f"){
-
-                    e.preventDefault();
-
-                    UI.productSearch.focus();
-
-                }
-
-                if(e.ctrlKey && e.key==="b"){
-
-                    e.preventDefault();
-
-                    UI.barcodeSearch.focus();
-
-                }
-
-            }
-
-        );
-
+        this.showLoader(true);
+        window.setTimeout(() => {
+            this.showLoader(false);
+            const invoice = this.createInvoiceDraft();
+            invoice.status = (parseFloat(UI.amountReceived?.value || 0) || 0) >= invoice.grandTotal ? 'Paid' : 'Pending';
+            this.lastInvoice = invoice;
+            this.lastInvoiceHtml = this.buildInvoiceMarkup(invoice);
+            this.saveInvoice(invoice);
+            this.loadRecentBills();
+            this.resetBill();
+            this.openModal(UI.paymentSuccessModal);
+            this.toast(invoice.status === 'Paid' ? 'Sale completed' : 'Payment pending', 'success');
+        }, 500);
     },
 
-/* ==========================================================
-   OUTSIDE CLICK
-========================================================== */
+    saveInvoice(invoice) {
+        const invoices = JSON.parse(localStorage.getItem('inbill-invoices') || '[]');
+        invoices.unshift(invoice);
+        localStorage.setItem('inbill-invoices', JSON.stringify(invoices.slice(0, 20)));
+    },
 
-    initializeOutsideClick(){
+    loadRecentBills(showToast = false) {
+        const table = document.getElementById('recentBillsTable');
+        if (!table) return;
+        const invoices = JSON.parse(localStorage.getItem('inbill-invoices') || '[]');
+        if (!invoices.length) {
+            table.innerHTML = '<tr><td colspan="7"><div class="ib-empty-state"><span class="material-icons">receipt_long</span><h3>No Bills Available</h3><p>Generated invoices will appear here.</p></div></td></tr>';
+            if (showToast) this.toast('No invoices saved yet', 'info');
+            return;
+        }
 
-        window.addEventListener(
+        table.innerHTML = invoices.map(invoice => `
+            <tr>
+                <td>${this.escapeHtml(invoice.id)}</td>
+                <td>${this.escapeHtml(invoice.paymentMethod || 'Cash')}</td>
+                <td>${(invoice.cart || []).length}</td>
+                <td>₹${(invoice.grandTotal || 0).toFixed(2)}</td>
+                <td>${this.escapeHtml(invoice.paymentMethod || 'Cash')}</td>
+                <td><span class="ib-status ${String(invoice.status || 'Paid').toLowerCase()}">${this.escapeHtml(invoice.status || 'Paid')}</span></td>
+                <td><button type="button" class="ib-secondary-btn ib-view-bill" data-id="${this.escapeHtml(invoice.id)}">View</button></td>
+            </tr>
+        `).join('');
+        if (showToast) this.toast('Recent bills refreshed', 'success');
+    },
 
-            "click",
+    openStoredInvoice(invoiceId) {
+        const invoices = JSON.parse(localStorage.getItem('inbill-invoices') || '[]');
+        const invoice = invoices.find(item => String(item.id) === String(invoiceId));
+        if (!invoice) {
+            this.toast('Invoice not found', 'warning');
+            return;
+        }
+        this.lastInvoice = invoice;
+        this.lastInvoiceHtml = this.buildInvoiceMarkup(invoice);
+        UI.invoicePreviewContent.innerHTML = this.lastInvoiceHtml;
+        this.openModal(UI.invoicePreviewModal);
+    },
 
-            (e)=>{
+    toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        this.setThemeState();
+    },
 
-                if(
+    setThemeState() {
+        const dark = document.body.classList.contains('dark-mode');
+        if (UI.themeButton) {
+            UI.themeButton.textContent = dark ? 'light_mode' : 'dark_mode';
+            UI.themeButton.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+    },
 
-                    e.target===
+    openModal(modal) {
+        if (modal) modal.classList.add('active');
+    },
 
-                    UI.invoicePreviewModal
+    closeModal(modal) {
+        if (modal) modal.classList.remove('active');
+    },
 
-                ){
+    showLoader(show) {
+        if (UI.loadingOverlay) UI.loadingOverlay.classList.toggle('active', show);
+    },
 
-                    UI.invoicePreviewModal
+    toast(message, type = 'info') {
+        if (!UI.toastContainer) return;
+        const toast = document.createElement('div');
+        toast.className = `ib-toast ${type}`;
+        toast.textContent = message;
+        UI.toastContainer.appendChild(toast);
+        window.setTimeout(() => toast.remove(), 3000);
+    },
 
-                    .classList.remove("active");
-
-                }
-
-                if(
-
-                    e.target===
-
-                    UI.paymentSuccessModal
-
-                ){
-
-                    UI.paymentSuccessModal
-
-                    .classList.remove("active");
-
-                }
-
-            }
-
-        );
-
+    escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char]));
     }
-
 };
 
-/* ==========================================================
-   START APPLICATION
-========================================================== */
-
-document.addEventListener(
-
-    "DOMContentLoaded",
-
-    ()=>{
-
-        Billing.init();
-
-        Billing.initializeTableEvents();
-
-        Billing.loadRecentBills();
-
-        if(UI.printInvoice){
-
-            UI.printInvoice.addEventListener(
-
-                "click",
-
-                ()=>{
-
-                    Billing.printInvoice();
-
-                }
-
-            );
-
-        }
-
-        if(UI.closeInvoice){
-
-            UI.closeInvoice.addEventListener(
-
-                "click",
-
-                ()=>{
-
-                    UI.invoicePreviewModal
-
-                    .classList.remove("active");
-
-                }
-
-            );
-
-        }
-
-        if(UI.newInvoiceBtn){
-
-            UI.newInvoiceBtn.addEventListener(
-
-                "click",
-
-                ()=>{
-
-                    UI.paymentSuccessModal
-
-                    .classList.remove("active");
-
-                    Billing.clearCart();
-
-                }
-
-            );
-
-        }
-
-        if(UI.successPrintBtn){
-
-            UI.successPrintBtn.addEventListener(
-
-                "click",
-
-                ()=>{
-
-                    Billing.printInvoice();
-
-                }
-
-            );
-
-        }
-
-        console.log(
-
-            "======================================"
-
-        );
-
-        console.log(
-
-            " InBill Billing Module Loaded "
-
-        );
-
-        console.log(
-
-            "======================================"
-
-        );
-
-    }
-
-);
-
-/* ==========================================================
-   END OF FILE
-========================================================== */
+document.addEventListener('DOMContentLoaded', () => Billing.init());
