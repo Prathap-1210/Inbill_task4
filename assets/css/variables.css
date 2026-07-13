@@ -137,3 +137,20 @@
     --z-toast: 2000;
 
 }
+
+html[data-theme='dark'],
+body.dark-mode {
+    color-scheme: dark;
+    --body-bg: #020617;
+    --card-bg: #0f172a;
+    --sidebar-bg: #020617;
+    --navbar-bg: #111827;
+    --input-bg: #111827;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --border-light: #1e293b;
+    --shadow-light: 0 10px 25px rgba(0, 0, 0, 0.28);
+    --shadow-medium: 0 16px 35px rgba(0, 0, 0, 0.32);
+}

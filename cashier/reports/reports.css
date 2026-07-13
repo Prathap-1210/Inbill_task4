@@ -1,0 +1,132 @@
+/* ============================================================
+   CASHIER REPORTS PAGE STYLES
+   ============================================================ */
+
+/* Date Filter */
+.ib-filter-bar {
+    margin-bottom: 24px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.filter-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--ib-muted);
+}
+
+.filter-row input[type="date"] {
+    padding: 8px 12px;
+    border: 1px solid var(--ib-border);
+    border-radius: 8px;
+    background-color: var(--ib-input-bg);
+    color: var(--ib-text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.filter-row input[type="date"]:focus {
+    outline: none;
+    border-color: var(--ib-primary);
+    box-shadow: 0 0 0 3px rgba(var(--ib-primary-rgb), 0.1);
+}
+
+/* Badges */
+.ib-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: rgba(var(--ib-primary-rgb), 0.15);
+    color: var(--ib-primary);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Currency */
+.ib-currency {
+    font-weight: 600;
+    color: var(--ib-primary);
+}
+
+/* Table Styles */
+.ib-data-table tbody tr:hover {
+    background-color: rgba(var(--ib-primary-rgb), 0.05);
+}
+
+.ib-data-table .muted {
+    font-size: 12px;
+    color: var(--ib-muted);
+    margin-top: 2px;
+}
+
+/* Action Buttons */
+.ib-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--ib-text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.ib-icon-btn:hover {
+    background-color: var(--ib-primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Empty State */
+.ib-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--ib-muted);
+}
+
+.ib-empty-state i {
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.ib-empty-state h3 {
+    margin: 16px 0 8px;
+}
+
+.ib-empty-state p {
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-row label {
+        margin-bottom: 0;
+    }
+
+    .filter-row input[type="date"],
+    .filter-row button {
+        width: 100%;
+    }
+
+    .ib-data-table {
+        font-size: 12px;
+    }
+}

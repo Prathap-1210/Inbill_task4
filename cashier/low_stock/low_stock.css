@@ -1,0 +1,120 @@
+/* ============================================================
+   CASHIER LOW STOCK PAGE STYLES
+   ============================================================ */
+
+/* Alert Badges */
+.ib-alert-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ib-alert-badge.critical {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    animation: pulse-red 2s infinite;
+}
+
+.ib-alert-badge.low {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.ib-alert-badge.out-of-stock {
+    background-color: rgba(107, 114, 128, 0.15);
+    color: #6b7280;
+}
+
+.ib-stock-display {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: rgba(var(--ib-primary-rgb), 0.1);
+    color: var(--ib-primary);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.ib-units-needed {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+/* Table Styles */
+.ib-data-table tbody tr:hover {
+    background-color: rgba(var(--ib-primary-rgb), 0.05);
+}
+
+/* Action Buttons */
+.ib-action-group {
+    display: flex;
+    gap: 6px;
+}
+
+.ib-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--ib-text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.ib-icon-btn:hover {
+    background-color: var(--ib-primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Empty State */
+.ib-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--ib-muted);
+}
+
+.ib-empty-state i {
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.ib-empty-state h3 {
+    margin: 16px 0 8px;
+    font-size: 18px;
+}
+
+.ib-empty-state p {
+    font-size: 14px;
+}
+
+/* Animations */
+@keyframes pulse-red {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ib-data-table {
+        font-size: 12px;
+    }
+
+    .ib-alert-badge {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+}

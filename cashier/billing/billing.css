@@ -1,1 +1,170 @@
 /* Billing CSS */
+
+.ib-billing-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.ib-billing-search {
+    min-width: 240px;
+}
+
+.ib-product-list {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+}
+
+.ib-product-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--ib-border);
+    border-radius: 14px;
+    background: var(--ib-input-bg);
+}
+
+.ib-product-card h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+.ib-product-card p {
+    margin: 0;
+    color: var(--ib-muted);
+    font-size: 12px;
+}
+
+.ib-product-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.ib-cart-wrapper {
+    padding: 16px;
+}
+
+.ib-cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ib-cart-table th,
+.ib-cart-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--ib-border);
+}
+
+.ib-qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ib-qty-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--ib-border);
+    background: var(--ib-bg);
+}
+
+.ib-billing-form {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+}
+
+.ib-billing-form label {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ib-muted);
+    text-transform: uppercase;
+}
+
+.ib-summary-lines {
+    display: grid;
+    gap: 8px;
+    padding-top: 8px;
+}
+
+.ib-summary-lines > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ib-grand-total {
+    padding-top: 8px;
+    border-top: 1px solid var(--ib-border);
+    font-size: 15px;
+}
+
+.ib-billing-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: #fff;
+    background: #3b82f6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateX(300px);
+    transition: all 0.25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast.success { background: #10b981; }
+.toast.warning { background: #f59e0b; }
+.toast.error { background: #ef4444; }
+.toast.info { background: #3b82f6; }
+
+@media (max-width: 900px) {
+    .ib-billing-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .ib-billing-search {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .ib-product-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ib-product-meta {
+        align-items: flex-start;
+    }
+}
